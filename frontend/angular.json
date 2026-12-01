@@ -74,6 +74,11 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "allowedHosts": [
+              "sperm-metallica-myrtle-fuji.trycloudflare.com"
+            ]
+          },
           "configurations": {
             "production": {
               "buildTarget": "loup-garou-web:build:production"
