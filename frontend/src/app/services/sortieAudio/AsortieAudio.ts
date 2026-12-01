@@ -42,9 +42,9 @@ export abstract class ASortieAudio{
     }
 
     private convertCurrentTimeToIndex(currentTime: number, toune: Toune): number{
-    let i = toune.tempsi.findIndex((value)=>{return value >= currentTime});
-    i+=(currentTime-toune.tempsi[i])/(toune.tempsi[i+1]-toune.tempsi[i]);
-    return i;
+        let i = toune.tempsi.findIndex((value)=>{return value >= currentTime});
+        i+=(currentTime-toune.tempsi[i])/(toune.tempsi[i+1]-toune.tempsi[i]);
+        return i;
     }
 
 }
