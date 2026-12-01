@@ -8,9 +8,9 @@ export class LongueDivisionFrequences extends Transitions{
         super(audio, audioReference, audioReference2, tounes, indexToune, false);
     }
 
-    protected override modifierAudios(progression: number, tempsApresDebut: number, tempsAvantFin: number, tempsDebutaudio1: number, tempsDebutaudio2: number): void {
+    protected override modifierAudios(progression: number, tempsApresDebut: number, tempsAvantFin: number, tempsiDebutaudio1: number, tempsiDebutaudio2: number): void {
         console.log("dans longue division frequence")
-        this.modifierTempos(progression, tempsDebutaudio1, tempsDebutaudio2);
+        this.modifierTempos(progression, tempsiDebutaudio1, tempsiDebutaudio2);
         if(tempsApresDebut<2){
             console.log("debut")
             this.audio.setFrequencyValue(-0.5*(tempsApresDebut/2)+1);

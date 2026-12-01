@@ -137,40 +137,42 @@ export class SortieAudioTone extends ASortieAudio{
         this.audioTime.currentTime = value;
     }
     override setVolume(value: number): void {
-        //console.log("set volume "+ 10*Math.log10(value) + " titre "+this.titre)
+        console.log("set volume "+ 10*Math.log10(value) + " titre "+this.titre)
         this.audio.volume.value = 10*Math.log10(value);
     }
     override setFrequencyType(high: boolean): void {
-        //console.log("type frequence "+ high + " titre "+ this.titre)
+        console.log("type frequence "+ high + " titre "+ this.titre)
         this.filter.type = high? "highpass":"lowpass"
     }
     override setFrequencyValue(value: number): void {
         const milieu: number = 500;
         const max: number = 10000;
         if(value<0.5){
-            //console.log("frequence "+ milieu*value + " titre "+ this.titre)
+            console.log("frequence "+ milieu*value + " titre "+ this.titre)
             this.filter.frequency.value = milieu*value*2;
         } else{
-            //console.log("frequence "+ ((max-milieu)*2*value-(max-milieu*2)) + " titre "+ this.titre)
+            console.log("frequence "+ ((max-milieu)*2*value-(max-milieu*2)) + " titre "+ this.titre)
             this.filter.frequency.value = (max-milieu)*2*value-(max-milieu*2);
         }
     }
     override setPlaybackRate(value: number): void {
-        //console.log("rate "+ value+ " titre "+ this.titre)
+        console.log("rate "+ value+ " titre "+ this.titre)
         this.audioTime.playbackRate = value;
         this.audio.playbackRate = value;
         this.ajustPitchPlayBackRate();
     }
     
     override setPitch(value: number): void{
-        //console.log("pitch "+ value+ " titre "+ this.titre)
+        console.log("pitch "+ value+ " titre "+ this.titre)
         this.pitch = value
         this.ajustPitchPlayBackRate();
     }
 
-    private ajustPitchPlayBackRate(): void{
-        //console.log("ajust " +this.pitch + " "+ (-(12/(Math.log(2)/Math.log(12)))*Math.log(this.audio.playbackRate)/Math.log(12)));
-        this.pitchshift.pitch = this.pitch-(12/(Math.log(2)/Math.log(12)))*Math.log(this.audio.playbackRate)/Math.log(12);
+    private ajustPitchPlayBackRate(): void {
+        const rate = this.audio.playbackRate;
+        if (rate <= 0) return;
+        const correction = 12 * Math.log2(rate);
+        this.pitchshift.pitch = this.pitch - correction;
     }
 
     override getPitch(): number{

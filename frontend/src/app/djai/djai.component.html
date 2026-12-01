@@ -37,6 +37,7 @@
 </div>
 
 <div *ngIf = "ajoutToune" style = "z-index: 2; font-size: 50%; height: 80%; overflow-y: auto;">
+    <button *ngIf = "nouvelleToune" (click) = "retour()">Retour</button>
     <p>Ajout d'une toune</p>
     <div *ngIf = "!nouvelleToune && !isModifierToune">
         <input #lienYoutube>
@@ -48,6 +49,7 @@
 
     <p *ngIf = "nouvelleToune">Titre</p>
     <input *ngIf = "nouvelleToune" [(ngModel)] = "nouvelleToune.titre">
+        <button *ngIf = "nouvelleToune" (click) = "telecharger()">Telecharger</button>
     <p *ngIf = "nouvelleToune">auComplet</p>
     <input *ngIf = "nouvelleToune" type = "checkbox" [(ngModel)] = "nouvelleToune.auComplet">
     <div *ngIf = "nouvelleToune">

@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import * as Tone from 'tone';
 import { Calcul, Filtre, Toune, Transition } from '../../../../common/toune';
 import { CommunicationService } from './communication.service';
 import { Transitions } from './transitions/transition';
@@ -8,10 +7,8 @@ import { DivisionFrequences } from './transitions/divisionFrequences';
 import { LongueDivisionFrequences } from './transitions/longueDivisionFrequences';
 import { SwitchLow } from './transitions/switchLow';
 import { ASortieAudio } from './sortieAudio/AsortieAudio';
-import { SortieAudio2 } from './sortieAudio/sortieAudio2';
-import { SortieAudio1 } from './sortieAudio/sortieAudio1';
 import { LoopSwitchLow } from './transitions/loopSwitchLow';
-import { SortieAudioTone } from './sortieAudio/sortieAudioTone';
+import { SortieAudioSoundTouch } from './sortieAudio/sortieAudioSoundTouch';
 
 @Injectable({
   providedIn: 'root'
@@ -34,8 +31,8 @@ export class AudiodjService {
   filtres: Filtre[] = [];
 
   constructor(private communicationService: CommunicationService) {
-    this.audio = new SortieAudioTone(this.audioContext);
-    this.audio2 = new SortieAudioTone(this.audioContext);
+    this.audio = new SortieAudioSoundTouch(this.audioContext);
+    this.audio2 = new SortieAudioSoundTouch(this.audioContext);
   }
 
   onInit(){
@@ -48,8 +45,8 @@ export class AudiodjService {
 
       let index: number = 0;
       let touneEnPremier: Toune = this.tounes[index];
-      while(touneEnPremier.titre != "Alan Walker - The Spectre"){
-      //while(touneEnPremier.titre != "MAGIC SYSTEM - Magic In The Air Feat. Chawki [Clip Officiel]"){
+      //while(touneEnPremier.titre != "Alan Walker - The Spectre"){
+      while(touneEnPremier.titre != "MAGIC SYSTEM - Magic In The Air Feat. Chawki [Clip Officiel]"){
         index++;
         touneEnPremier = this.toutesLesTounes[index];
       }
@@ -59,7 +56,7 @@ export class AudiodjService {
       this.tounes.unshift(touneEnPremier);
       index = 0;
       touneEnPremier = this.tounes[index];
-      while(touneEnPremier.titre != "Dancing Line - The Amusement Park (Soundtrack)"){
+      while(touneEnPremier.titre != "Geoplex - Florescence"){
       //while(touneEnPremier.titre != "Khaled - C'est la vie (Clip officiel)"){
         index++;
         touneEnPremier = this.toutesLesTounes[index];
@@ -133,8 +130,10 @@ export class AudiodjService {
       }
     }
     const toune: Toune = this.tounes[indexToune];
+    console.log("preparer toune "+toune.titre);
     if(toune){
       if(toune.link){
+        console.log("steaaaaakkkkk", toune.link);
         fetch(toune.link, {
             method: 'GET',
             headers: {
@@ -164,19 +163,37 @@ export class AudiodjService {
 
   private allerChercherNouveauLink(toune: Toune, indexToune: number, audio: ASortieAudio){
     this.logs.push("va chercher un nouveau link dune musique. titre="+toune.titre)
-    this.communicationService.convertMp3(toune.videoId, true).subscribe({
-      next: (res: string) => {
-        const response = JSON.parse(res);
 
-        if (response.link) {
-          toune.link = response.link;
-          this.preparerTouneAvecPath(indexToune, audio, toune.link!);
+    this.communicationService.convertMp3(toune.videoId, true).subscribe({
+        next: (res: string) => {
+            const resp = JSON.parse(res);
+
+            if (resp.link) {
+                toune.link = resp.link;
+
+                fetch(toune.link!, {
+                    method: 'GET',
+                    headers: {
+                        'X-RUN': 'e994b872595108c415676502bc806107'
+                    }
+                })
+                .then(response => {
+                    return response.blob();
+                })
+                .then(blob => {
+                    const audioUrl = URL.createObjectURL(blob);
+                    this.preparerTouneAvecPath(indexToune, audio, audioUrl);
+                })
+                .catch(err => {
+                    console.log(err);
+                    this.mettrePret(indexToune);
+                });
+            }
+        },
+        error: err => {
+            console.error("ÉCHEC convertMp3 :", err);
+            this.mettrePret(indexToune);
         }
-      },
-      error: (err) => {
-        this.logs.push(err);
-        this.mettrePret(indexToune);
-      }
     });
   }
 
@@ -204,11 +221,9 @@ export class AudiodjService {
     audio.preparerToune(path, ()=>{
       const reponses: boolean[] = transitionCourante.timeUpdate(!this.enpause[(this.audio == audio)?1:0]);
         if(reponses[0]){
-          console.log("changer titres "+toune.titre);
           this.changerTitres(indexToune+1);
         }
         if(reponses[1]){
-          console.log("preparer toune "+toune.titre);
           this.preparerToune(indexToune+2, audio);
         }
     }, ()=>{
@@ -217,9 +232,6 @@ export class AudiodjService {
       } else {
         audio.setCurrentTime(this.tounes[indexToune].temps[0], this.tounes[indexToune]);
       }
-      // if(this.tounes[indexToune].debut){
-      //   audio.setCurrentTime(315, this.tounes[indexToune]);
-      // }
       this.mettrePret(indexToune);
     }, ()=>{
       this.logs.push("fini de load. Titre: "+this.tounes[indexToune].titre);
@@ -299,6 +311,7 @@ export class AudiodjService {
 
   private changerTitres(indexToune: number): void{
     this.touneCourante = this.tounes[indexToune];
+    console.log("changer titres "+this.touneCourante.titre);
     if(this.tounes[indexToune+1]){
       this.prochaineToune = this.tounes[indexToune+1];
     } else {
