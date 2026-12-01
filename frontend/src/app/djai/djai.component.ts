@@ -122,33 +122,78 @@ export class DjaiComponent implements OnInit {
 
   loadToune(lien: string){
     const videoId: string = lien.split("v=")[1].split("&")[0];
-    this.communicationService.convertMp3(videoId, false).subscribe((res: any)=>{
-      const resultat = JSON.parse(res);
-      if(resultat.dejaExistant){
-        this.snack.showMessage('Cette vidéo est déjà dans la bd.');
-      } else {
-        this.nouvelleToune = {
-          auComplet: true,
-          caracteristiques: this.filtreCache.map((filtre: Filtre)=>{return [filtre.nom, 0]}),
-          tempo: 100,
-          temps:[0,5,10,15],
-          temps0:0,
-          tempsCles:[],
-          titre: resultat.title,
-          videoId: videoId,
-          duration:resultat.duration,
-          link: resultat.link,
-          debut: false,
-          pitch: resultat.pitch,
-          loopChordsDebut: [],
-          loopChordsFin: [],
-          tempsLoopDebut: [0,0],
-          tempsLoopFin: [0,0],
-          tempsi: []
+
+    this.communicationService.convertMp3(videoId, true).subscribe({
+        next: (res: string) => {
+            const resp = JSON.parse(res);
+            if(resp.dejaExistant){
+              this.snack.showMessage('Cette vidéo est déjà dans la bd.');
+            }
+            if (resp.link) {
+                fetch(resp.link, {
+                    method: 'GET',
+                    headers: {
+                        'X-RUN': 'e994b872595108c415676502bc806107'
+                    }
+                })
+                .then(response => {
+                    return response.blob();
+                })
+                .then(blob => {
+                    const audioUrl = URL.createObjectURL(blob);
+                    this.nouvelleToune = {
+                      auComplet: true,
+                      caracteristiques: this.filtreCache.map((filtre: Filtre)=>{return [filtre.nom, 0]}),
+                      tempo: 100,
+                      temps:[0,5,10,15],
+                      temps0:0,
+                      tempsCles:[],
+                      titre: resp.title,
+                      videoId: videoId,
+                      duration:resp.duration,
+                      link: resp.link,
+                      debut: false,
+                      pitch: resp.pitch,
+                      loopChordsDebut: [],
+                      loopChordsFin: [],
+                      tempsLoopDebut: [0,0],
+                      tempsLoopFin: [0,0],
+                      tempsi: []
+                    }
+                    this.audioNouvelleToune.src = audioUrl;
+                })
+                .catch(err => {
+                    console.log(err);
+                });
+            }
+        },
+        error: err => {
+            console.error("ÉCHEC convertMp3 :", err);
         }
-        this.audioNouvelleToune.src = this.nouvelleToune.link!;
+    });
+  }
+
+  telecharger(){
+    fetch(this.nouvelleToune!.link!, {
+        method: 'GET',
+        headers: {
+            'X-RUN': 'e994b872595108c415676502bc806107'
+        }
+    }).then((response: Response)=>{
+      if (!response.ok) {
+        throw new Error(`Erreur HTTP : ${response.status}`);
       }
-    })
+      response.blob().then((blob:Blob)=>{
+        const audioUrl = URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = audioUrl;
+        a.download = `${this.nouvelleToune!.titre}.mp3`;
+        a.click();
+
+        URL.revokeObjectURL(audioUrl);
+      })
+    });
   }
 
   zoom(){
@@ -306,15 +351,18 @@ export class DjaiComponent implements OnInit {
   choisirToune(toune: Toune){
     this.audioNouvelleToune.onerror = ()=>{
       this.audioService.logs.push("va chercher un nouveau link dune musique. titre="+toune.titre)
-      this.communicationService.convertMp3(toune.videoId, true).subscribe((res: any)=>{
-        const response = JSON.parse(res);
-        if(response.link){
-          this.nouvelleToune!.link = response.link
-          this.audioNouvelleToune.src = this.nouvelleToune!.link!;
-          this.audioNouvelleToune.load();
-        }
-      }, (err)=>{
+      this.communicationService.convertMp3(toune.videoId, true).subscribe({
+        next: (res: string)=>{
+          const response = JSON.parse(res);
+          if(response.link){
+            this.nouvelleToune!.link = response.link
+            this.audioNouvelleToune.src = this.nouvelleToune!.link!;
+            this.audioNouvelleToune.load();
+          }
+        },
+        error: (err)=>{
         this.audioService.logs.push(err);
+        }
       })
     }
     console.log(toune);
@@ -377,6 +425,10 @@ export class DjaiComponent implements OnInit {
     } else {
       this.nouvelleToune!.loopChordsFin!.push([0,0]);
     }
+  }
+
+  retour(){
+    this.nouvelleToune = undefined;
   }
 
 

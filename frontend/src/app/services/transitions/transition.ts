@@ -68,9 +68,11 @@ export abstract class Transitions{
             }
             this.ajustementDebut(snapShotCurrentTime);
         }
-        if(snapShotCurrentTime > this.touneCourante.temps[1]+8 && this.touneCourante.temps[2]-30>snapShotCurrentTime){
-            this.audio.setCurrentTime(snapShotCurrentTime+16, this.touneCourante);
-        }
+        // if(snapShotCurrentTime > this.touneCourante.temps[1]+8 && this.touneCourante.temps[2]-30>snapShotCurrentTime){
+        //     console.log("entree3")
+        //     console.log(snapShotCurrentTime, this.touneCourante.temps[1], this.touneCourante.temps[2]);
+        //     this.audio.setCurrentTime(snapShotCurrentTime+16, this.touneCourante);
+        // }
         if(!this.loopCommence && snapShotCurrentTime > this.touneCourante.temps[2]){
             console.log("dedans", snapShotCurrentTime)
             return this.ajustementTransition(enPause, snapShotCurrentTime);
@@ -137,6 +139,12 @@ export abstract class Transitions{
                 });
                 this.loopCommence = true;
             } else {
+                console.log("yoooooooooooooooooooooooo");
+                console.log(this.touneSuivante!.temps[0]+snapShotCurrentTime-this.touneCourante.temps[2],
+                    this.touneSuivante!.temps[0],
+                    snapShotCurrentTime,
+                    this.touneCourante.temps[2]
+                );
                 this.audio2.setCurrentTime(this.touneSuivante!.temps[0]+snapShotCurrentTime-this.touneCourante.temps[2], this.touneSuivante!);
                 this.audio2.play()
             }
@@ -193,46 +201,59 @@ export abstract class Transitions{
         }
     }
 
-    protected modifierTempos(progression: number, tempsDebutaudio1: number, tempsDebutaudio2: number){
+    protected modifierTempos(progression: number, tempsiDebutaudio1: number, tempsiDebutaudio2: number){
+
         const indexAudio1: number = this.audio.getCurrentTime(this.touneCourante);
         const indexAudio2: number = this.audio2.getCurrentTime(this.touneSuivante!);
-        const tempsTempsPrecedant: number = this.touneCourante.tempsi[Math.floor(indexAudio1)]
-        const tempsTempsEntre: number = this.touneCourante.tempsi[Math.floor(indexAudio1)+1]
-        //const tempsTempsSuivant: number = this.touneCourante.tempsi[Math.floor(indexAudio1)+2]
-        const tempsEnVraiTemps: number = ((tempsTempsEntre-tempsTempsPrecedant)*(indexAudio1-Math.floor(indexAudio1)))+tempsTempsPrecedant;
-        const tempsAvantProchainTemps: number = tempsTempsEntre-tempsEnVraiTemps;
-        const objectifAudio1: number = Math.floor(indexAudio1)+1-tempsDebutaudio1;
-        const objectifAudio2: number = tempsDebutaudio2+objectifAudio1;
 
-        const tempsTempsPrecedant2: number = this.touneSuivante!.tempsi[Math.floor(indexAudio2)]
-        const tempsTempsEntre2: number = this.touneSuivante!.tempsi[Math.floor(indexAudio2)+1]
-        const tempsTempsSuivant2: number = this.touneSuivante!.tempsi[objectifAudio2]
-        const tempsEnVraiTemps2: number = ((tempsTempsEntre2-tempsTempsPrecedant2)*(indexAudio2-Math.floor(indexAudio2)))+tempsTempsPrecedant2;
-        const tempsAvantProchainTemps2: number = tempsTempsSuivant2-tempsEnVraiTemps2;
         
-        let dividende: number = tempsAvantProchainTemps2/tempsAvantProchainTemps
-        if(dividende<0.75 || dividende>1.25){
+
+        const tempsTempsPrecedant: number = this.touneCourante.tempsi[Math.floor(indexAudio1)]
+        const tempsTempsProchain: number = this.touneCourante.tempsi[Math.floor(indexAudio1)+1]
+        let tempsTempsPrecedant2: number = this.touneSuivante!.tempsi[Math.floor(indexAudio2)]
+        let tempsTempsProchain2: number = this.touneSuivante!.tempsi[Math.floor(indexAudio2)+1]
+
+        //ici, gere le cas ou les deux audios tombent exactement entre deux beats
+        const distanceparcourueAudio1: number = Math.floor(indexAudio1)-tempsiDebutaudio1;
+        const distanceparcourueAudio2: number = Math.floor(indexAudio2)-tempsiDebutaudio2;
+        if(distanceparcourueAudio1 !== distanceparcourueAudio2){
+            const nouvelIndexAudio2: number = indexAudio2+distanceparcourueAudio1-distanceparcourueAudio2;
+            tempsTempsPrecedant2 = this.touneSuivante!.tempsi[Math.floor(nouvelIndexAudio2)]
+            tempsTempsProchain2 = this.touneSuivante!.tempsi[Math.floor(nouvelIndexAudio2)+1]
+        }
+
+        const tempsEnVraiTemps: number = ((tempsTempsProchain-tempsTempsPrecedant)*(indexAudio1-Math.floor(indexAudio1)))+tempsTempsPrecedant;
+        const tempsAvantProchainTemps: number = tempsTempsProchain-tempsEnVraiTemps;
+        const pourcentageAvantProchainTemps: number = tempsAvantProchainTemps/((tempsTempsProchain-tempsTempsPrecedant));
+
+        const tempsEnVraiTemps2: number = ((tempsTempsProchain2-tempsTempsPrecedant2)*(indexAudio2-Math.floor(indexAudio2)))+tempsTempsPrecedant2;
+        const tempsAvantProchainTemps2: number = tempsTempsProchain2-tempsEnVraiTemps2;
+        const pourcentageAvantProchainTemps2: number = tempsAvantProchainTemps2/((tempsTempsProchain2-tempsTempsPrecedant2));
+
+        const diffPourcentages: number = pourcentageAvantProchainTemps2-pourcentageAvantProchainTemps;
+        
+        let dividende: number = (tempsAvantProchainTemps2)/(tempsAvantProchainTemps)
+        //if(dividende<0.75 || dividende>1.25){
             console.log("pas normal")
             console.log("indexAudio1", indexAudio1)
             console.log("indexAudio2", indexAudio2)
             console.log("tempsTempsPrecedant", tempsTempsPrecedant)
-            console.log("tempsTempsEntre", tempsTempsEntre)
-            //console.log("tempsTempsSuivant", tempsTempsSuivant)
+            console.log("tempsTempsProchain", tempsTempsProchain)
             console.log("tempsEnVraiTemps", tempsEnVraiTemps)
             console.log("tempsAvantProchainTemps", tempsAvantProchainTemps)
-            console.log("objectifAudio1", objectifAudio1)
-            console.log("objectifAudio2", objectifAudio2)
+            console.log("pourcentageAvantProchainTemps", pourcentageAvantProchainTemps)
             console.log("tempsTempsPrecedant2", tempsTempsPrecedant2)
-            console.log("tempsTempsEntre2", tempsTempsEntre2)
-            console.log("tempsTempsSuivant2", tempsTempsSuivant2)
+            console.log("tempsTempsProchain2", tempsTempsProchain2)
             console.log("tempsEnVraiTemps2", tempsEnVraiTemps2)
             console.log("tempsAvantProchainTemps2", tempsAvantProchainTemps2)
+            console.log("pourcentageAvantProchainTemps2", pourcentageAvantProchainTemps2)
+            console.log("diffPourcentages", diffPourcentages)
             dividende = Math.max(Math.min(dividende, 1.25), 0.75)
-        }
+        //}
         console.log(dividende, progression);
-
-        this.audio.setPlaybackRate(((this.touneSuivante!.tempo-this.touneCourante.tempo)*progression+this.touneCourante.tempo)/this.touneCourante.tempo)
-        this.audio2.setPlaybackRate(dividende);
+        const rateAudio1: number = ((this.touneSuivante!.tempo-this.touneCourante.tempo)*progression+this.touneCourante.tempo)/this.touneCourante.tempo;
+        this.audio.setPlaybackRate(rateAudio1)
+        this.audio2.setPlaybackRate(rateAudio1+diffPourcentages/rateAudio1);
     }
 
     protected modifierFiltres(progression: number){
@@ -246,6 +267,6 @@ export abstract class Transitions{
     }
     
     protected modifierAudios
-    (progression: number, tempsApresDebut: number, tempsAvantFin: number, tempsDebutaudio1: number, tempsDebutaudio2: number){
+    (progression: number, tempsApresDebut: number, tempsAvantFin: number, tempsiDebutaudio1: number, tempsiDebutaudio2: number){
     }
 }

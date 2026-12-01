@@ -7,10 +7,10 @@ export class LoopSwitchLow extends Transitions{
         super(audio, audioReference, audioReference2, tounes, indexToune, true);
     }
 
-    protected override modifierAudios(progression: number, tempsApresDebut: number, tempsAvantFin: number, tempsDebutaudio1: number, tempsDebutaudio2: number): void {
+    protected override modifierAudios(progression: number, tempsApresDebut: number, tempsAvantFin: number, tempsiDebutaudio1: number, tempsiDebutaudio2: number): void {
         const tempsDebut: number = 7;
         const tempsFin: number = 7;
-        this.modifierTempos(progression, tempsDebutaudio1, tempsDebutaudio2);
+        this.modifierTempos(progression, tempsiDebutaudio1, tempsiDebutaudio2);
         if(tempsApresDebut<tempsDebut){
             this.modifierVolumes(tempsApresDebut/(tempsDebut*2));
         } else if(tempsAvantFin<tempsFin){
