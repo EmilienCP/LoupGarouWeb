@@ -10,6 +10,9 @@ export abstract class ASortieAudio{
 
     abstract play(): void
     abstract pause(): void
+
+    abstract testLoad(): Promise<void>
+    
     preparerToune(path: string, timeUpdate: any, finished: any, logOutPut: any, logs:string[], titre: string): void{
         this.titre = titre;
     }
@@ -39,9 +42,9 @@ export abstract class ASortieAudio{
     }
 
     private convertCurrentTimeToIndex(currentTime: number, toune: Toune): number{
-    let i = toune.tempsi.findIndex((value)=>{return value >= currentTime});
-    i+=(currentTime-toune.tempsi[i])/(toune.tempsi[i+1]-toune.tempsi[i]);
-    return i;
+        let i = toune.tempsi.findIndex((value)=>{return value >= currentTime});
+        i+=(currentTime-toune.tempsi[i])/(toune.tempsi[i+1]-toune.tempsi[i]);
+        return i;
     }
 
 }

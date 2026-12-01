@@ -8,11 +8,11 @@ export class SwitchLow extends Transitions{
         super(audio, audioReference, audioReference2, tounes, indexToune, false);
     }
 
-    protected override modifierAudios(progression: number, tempsApresDebut: number, tempsAvantFin: number, tempsDebutaudio1: number, tempsDebutaudio2: number): void {
+    protected override modifierAudios(progression: number, tempsApresDebut: number, tempsAvantFin: number, tempsiDebutaudio1: number, tempsiDebutaudio2: number): void {
         const tempsDebut: number = 4;
         const tempsFin: number = 4;
         console.log("dans modifier audios");
-        this.modifierTempos(progression, tempsDebutaudio1, tempsDebutaudio2);
+        this.modifierTempos(progression, tempsiDebutaudio1, tempsiDebutaudio2);
         if(tempsApresDebut+tempsAvantFin<=tempsDebut+tempsFin){
             this.modifierVolumes(progression);
             this.audio.setFrequencyValue(progression*0.5)

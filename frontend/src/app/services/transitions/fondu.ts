@@ -8,8 +8,8 @@ export class Fondu extends Transitions{
         super(audio, audioReference, audioReference2, tounes, indexToune, false);
     }
 
-    protected override modifierAudios(progression: number, tempsApresDebut: number, tempsAvantFin: number, tempsDebutaudio1: number, tempsDebutaudio2: number): void {
-        this.modifierTempos(progression, tempsDebutaudio1, tempsDebutaudio2);
+    protected override modifierAudios(progression: number, tempsApresDebut: number, tempsAvantFin: number, tempsiDebutaudio1: number, tempsiDebutaudio2: number): void {
+        this.modifierTempos(progression, tempsiDebutaudio1, tempsiDebutaudio2);
         this.modifierVolumes(progression);
     }
 

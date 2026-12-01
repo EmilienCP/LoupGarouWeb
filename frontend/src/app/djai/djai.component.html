@@ -1,4 +1,4 @@
-<!-- <div *ngIf  = "!ajoutToune" style = "height: 90%; overflow-y: auto; font-size: 60%;">
+<div *ngIf  = "!ajoutToune" style = "height: 90%; overflow-y: auto; font-size: 60%;">
     <button style = "width: 100%; height: 20%; margin-top: 10%; border: none; background: none;" (click) = "jouer()">
         <mat-icon [style] = "'background-color: black; color: '+(pret||!entrainDeLoad?'#00DD00':'gray')+'; width: 50%; height: 100%; font-size: 1000%;'">{{!entrainDeJouer?(pret||entrainDeLoad?'play_circle':'upload'):'pause_circle'}}</mat-icon>
     </button>
@@ -37,6 +37,7 @@
 </div>
 
 <div *ngIf = "ajoutToune" style = "z-index: 2; font-size: 50%; height: 80%; overflow-y: auto;">
+    <button *ngIf = "nouvelleToune" (click) = "retour()">Retour</button>
     <p>Ajout d'une toune</p>
     <div *ngIf = "!nouvelleToune && !isModifierToune">
         <input #lienYoutube>
@@ -48,6 +49,7 @@
 
     <p *ngIf = "nouvelleToune">Titre</p>
     <input *ngIf = "nouvelleToune" [(ngModel)] = "nouvelleToune.titre">
+        <button *ngIf = "nouvelleToune" (click) = "telecharger()">Telecharger</button>
     <p *ngIf = "nouvelleToune">auComplet</p>
     <input *ngIf = "nouvelleToune" type = "checkbox" [(ngModel)] = "nouvelleToune.auComplet">
     <div *ngIf = "nouvelleToune">
@@ -139,4 +141,4 @@
         <button class = "lgBouton" (click) = "enregistrer()">Enregistrer</button>
     </div>
 
-</div> -->
+</div>
