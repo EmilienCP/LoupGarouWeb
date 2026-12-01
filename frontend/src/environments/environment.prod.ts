@@ -1,5 +1,5 @@
 export const environment = {
   production: true,
-  server_host: 'https://superior-gains-kick-breeds.trycloudflare.com',
-  socketUrl: 'https://superior-gains-kick-breeds.trycloudflare.com'
+  server_host: 'https://serveuremilien.tail35b943.ts.net:8443',
+  socketUrl: 'https://serveuremilien.tail35b943.ts.net:8443'
 };

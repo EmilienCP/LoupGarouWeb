@@ -75,9 +75,7 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "allowedHosts": [
-              "carlo-consequence-marco-affordable.trycloudflare.com"
-            ]
+            "allowedHosts": ["serveuremilien.tail35b943.ts.net"]
           },
           "configurations": {
             "production": {
