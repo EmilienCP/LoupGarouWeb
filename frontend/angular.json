@@ -76,7 +76,7 @@
           "builder": "@angular/build:dev-server",
           "options": {
             "allowedHosts": [
-              "sperm-metallica-myrtle-fuji.trycloudflare.com"
+              "carlo-consequence-marco-affordable.trycloudflare.com"
             ]
           },
           "configurations": {
