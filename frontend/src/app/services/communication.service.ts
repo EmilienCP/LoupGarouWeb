@@ -23,7 +23,7 @@ export class CommunicationService {
 
   ROOT_HOST = environment.server_host;
   ROOT_PORT = 5030;
-  ROOT_URL = `${this.ROOT_HOST}:${this.ROOT_PORT}/`;
+  ROOT_URL = `${this.ROOT_HOST}/`;
   socket!: io.Socket;
   idSocket: string = "";
   jour: boolean = true;
