@@ -1,5 +1,5 @@
 export const environment = {
   production: true,
-  server_host: 'http://192.168.0.74',
-  socketUrl: 'http://192.168.0.74:5030'
+  server_host: 'https://county-diabetes-undergraduate-toolkit.trycloudflare.com',
+  socketUrl: 'https://county-diabetes-undergraduate-toolkit.trycloudflare.com'
 };
