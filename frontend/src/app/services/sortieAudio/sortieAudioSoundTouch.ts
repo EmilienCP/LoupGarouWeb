@@ -22,21 +22,21 @@ export class SortieAudioSoundTouch extends ASortieAudio{
             '@soundtouchjs/audio-worklet/processor',
             import.meta.url
         ).href;
-        // SoundTouchNode.register(
-        //     this.audioContext,
-        //     processorUrl
-        // ).then(()=>{
-            // this.soundTouch = new SoundTouchNode({
-            //     context: this.audioContext
-            // });
+        SoundTouchNode.register(
+            this.audioContext,
+            processorUrl
+        ).then(()=>{
+            this.soundTouch = new SoundTouchNode({
+                context: this.audioContext
+            });
 
-            // this.audioMediaSource.connect(this.soundTouch);
-            // this.soundTouch.connect(this.audioFilter);
-            // this.audioFilter.connect(analyser);
-            // analyser.connect(this.audioContext.destination);
+            this.audioMediaSource.connect(this.soundTouch);
+            this.soundTouch.connect(this.audioFilter);
+            this.audioFilter.connect(analyser);
+            analyser.connect(this.audioContext.destination);
 
-        //     this.audio.preservesPitch = true;
-        // });
+            this.audio.preservesPitch = true;
+        });
     }
 
     override play(): void {
