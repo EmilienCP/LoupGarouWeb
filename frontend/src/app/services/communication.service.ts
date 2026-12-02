@@ -21,8 +21,7 @@ import { InfoAppareil } from '../../../../common/infoAppareil';
 })
 export class CommunicationService {
 
-  ROOT_HOST = environment.server_host;
-  ROOT_PORT = 5030;
+  ROOT_HOST = environment.host+":"+environment.port_backend;
   ROOT_URL = `${this.ROOT_HOST}/`;
   socket!: io.Socket;
   idSocket: string = "";

@@ -180,7 +180,7 @@ export class CreationComponent implements OnInit {
         for(let i = 0; i < nbRoles; i++){
           this.preferencesPersonnages.push(info.preferencesPersonnages.includes(this.preferenceEnRole(i)))
         }
-        qrcode.toDataURL(environment.server_host+':4200'+'?idJeu='+this.idJeu, (err, url)=>{
+        qrcode.toDataURL(environment.host+':'+environment.port_frontend+'?idJeu='+this.idJeu, (err, url)=>{
           if(err){console.log(err)}
           else{
             this.qrcodeurl = url;
