@@ -39,10 +39,10 @@ export class SortieAudioSoundTouch extends ASortieAudio{
         });
     }
 
-    override play(): void {
+    override play(logs: string[]): void {
         console.log("play" , this.titre);
-        this.audio.play().then(() => console.log("Lecture démarrée"))
-        .catch(err => console.error("Erreur play():", err));;
+        this.audio.play().then(() => logs.push("Lecture démarrée"))
+        .catch(err => logs.push("Erreur play(): " + err));;
     }
     override pause(): void {
         console.log("`pause`" , this.titre);

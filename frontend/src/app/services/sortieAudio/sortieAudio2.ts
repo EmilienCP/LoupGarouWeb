@@ -52,7 +52,7 @@ export class SortieAudio2 extends ASortieAudio{
         console.log("play")
     }
 
-    override play(): void {
+    override play(logs: string[]): void {
         this.audio.start(this.currentTime);
         this.entrainDeJouer = true;
     }
@@ -117,7 +117,7 @@ export class SortieAudio2 extends ASortieAudio{
         this.currentTime = value;
         if(this.entrainDeJouer){
             this.pause();
-            this.play();
+            this.play([]);
         }
     }
     override setVolume(value: number): void {

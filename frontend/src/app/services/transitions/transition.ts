@@ -135,7 +135,7 @@ export abstract class Transitions{
             if(this.loop){
                 this.audio2.setCurrentTime(this.touneSuivante!.tempsLoopDebut![0]+snapShotCurrentTime-this.touneCourante.temps[2], this.touneSuivante!);
                 this.audio.setCurrentTime(this.touneCourante.tempsLoopFin![0]+snapShotCurrentTime-this.touneCourante.temps[2], this.touneCourante, ()=>{
-                    this.audio2.play()
+                    this.audio2.play([]);
                 });
                 this.loopCommence = true;
             } else {
@@ -146,7 +146,7 @@ export abstract class Transitions{
                     this.touneCourante.temps[2]
                 );
                 this.audio2.setCurrentTime(this.touneSuivante!.temps[0]+snapShotCurrentTime-this.touneCourante.temps[2], this.touneSuivante!);
-                this.audio2.play()
+                this.audio2.play([])
             }
             return [true, false];
         }

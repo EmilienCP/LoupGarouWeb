@@ -20,7 +20,7 @@ export class SortieAudio1 extends ASortieAudio{
         analyser.connect(this.audioContext.destination);
     }
 
-    override play(): void {
+    override play(logs: string[]): void {
         this.audio.play();
     }
     override pause(): void {

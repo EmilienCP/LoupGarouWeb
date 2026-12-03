@@ -109,15 +109,15 @@ export class AudiodjService {
   jouerTheme() {
     console.log("jouer theme")
     if(!this.enpause[0] && !this.enpause[1]){
-      this.audio.play();
+      this.audio.play(this.logs);
     }
     if(this.enpause[0]){
       this.enpause[0] = false;
-      this.audio.play();
+      this.audio.play(this.logs);
     }
     if(this.enpause[1]){
       this.enpause[1] = false;
-      this.audio2.play();
+      this.audio2.play(this.logs);
     }
   }
 

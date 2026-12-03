@@ -8,7 +8,7 @@ export abstract class ASortieAudio{
         this.titre= "";
     }
 
-    abstract play(): void
+    abstract play(logs: string[]): void
     abstract pause(): void
 
     abstract testLoad(): Promise<void>
