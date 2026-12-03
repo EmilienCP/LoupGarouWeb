@@ -5,6 +5,7 @@ export abstract class Transitions{
 
     protected audio: ASortieAudio;
     protected audio2: ASortieAudio;
+    private logs: string[];
     private triggeredTransition: boolean;
     private triggeredDebut: boolean;
     protected touneCourante: Toune;
@@ -14,7 +15,7 @@ export abstract class Transitions{
     protected loopCommence: boolean = false;
     protected nombreLoops: number = 0;
     protected NB_LOOPS: number = 4;
-    constructor(audio: ASortieAudio, audioReference: ASortieAudio, audioReference2: ASortieAudio,  tounes: Toune[], indexToune: number, loop: boolean){
+    constructor(audio: ASortieAudio, audioReference: ASortieAudio, audioReference2: ASortieAudio,  tounes: Toune[], indexToune: number, loop: boolean, logs: string[]){
         if(audio == audioReference){
             this.audio = audioReference;
             this.audio2 = audioReference2;
@@ -28,6 +29,7 @@ export abstract class Transitions{
         this.tounePrecedente = tounes[indexToune-1];
         this.touneSuivante = tounes[indexToune+1];
         this.loop = loop;
+        this.logs = logs;
         if(this.loop){
             if(this.tounePrecedente?.transition != Transition.LOOP_SWITCH_LOW){
                 let i: number = indexToune;
@@ -135,18 +137,17 @@ export abstract class Transitions{
             if(this.loop){
                 this.audio2.setCurrentTime(this.touneSuivante!.tempsLoopDebut![0]+snapShotCurrentTime-this.touneCourante.temps[2], this.touneSuivante!);
                 this.audio.setCurrentTime(this.touneCourante.tempsLoopFin![0]+snapShotCurrentTime-this.touneCourante.temps[2], this.touneCourante, ()=>{
-                    this.audio2.play([]);
+                    this.audio2.play(this.logs);
                 });
                 this.loopCommence = true;
             } else {
-                console.log("yoooooooooooooooooooooooo");
                 console.log(this.touneSuivante!.temps[0]+snapShotCurrentTime-this.touneCourante.temps[2],
                     this.touneSuivante!.temps[0],
                     snapShotCurrentTime,
                     this.touneCourante.temps[2]
                 );
                 this.audio2.setCurrentTime(this.touneSuivante!.temps[0]+snapShotCurrentTime-this.touneCourante.temps[2], this.touneSuivante!);
-                this.audio2.play([])
+                this.audio2.play(this.logs);
             }
             return [true, false];
         }

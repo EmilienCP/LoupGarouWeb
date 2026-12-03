@@ -203,19 +203,19 @@ export class AudiodjService {
     let transitionCourante: Transitions;
     switch(toune.transition){
       case Transition.FONDU:
-        transitionCourante = new Fondu(audio, this.audio, this.audio2, this.tounes, indexToune);
+        transitionCourante = new Fondu(audio, this.audio, this.audio2, this.tounes, indexToune, this.logs);
         break;
       case Transition.DIVISION_FREQUENCES:
-        transitionCourante = new DivisionFrequences(audio, this.audio, this.audio2, this.tounes, indexToune);
+        transitionCourante = new DivisionFrequences(audio, this.audio, this.audio2, this.tounes, indexToune, this.logs);
         break;
       case Transition.LONGUE_DIVISION_FREQUENCES:
-        transitionCourante = new LongueDivisionFrequences(audio, this.audio, this.audio2, this.tounes, indexToune);
+        transitionCourante = new LongueDivisionFrequences(audio, this.audio, this.audio2, this.tounes, indexToune, this.logs);
         break;
       case Transition.SWITCH_LOW:
-        transitionCourante = new SwitchLow(audio, this.audio, this.audio2, this.tounes, indexToune);
+        transitionCourante = new SwitchLow(audio, this.audio, this.audio2, this.tounes, indexToune, this.logs);
         break;
       case Transition.LOOP_SWITCH_LOW:
-        transitionCourante = new LoopSwitchLow(audio, this.audio, this.audio2, this.tounes, indexToune);
+        transitionCourante = new LoopSwitchLow(audio, this.audio, this.audio2, this.tounes, indexToune, this.logs);
         break;
     }
     audio.preparerToune(path, ()=>{

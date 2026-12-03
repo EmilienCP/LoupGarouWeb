@@ -3,8 +3,8 @@ import { ASortieAudio } from "../sortieAudio/AsortieAudio";
 import { Transitions } from "./transition";
 
 export class DivisionFrequences extends Transitions{
-    constructor(audio: ASortieAudio, audioReference: ASortieAudio, audioReference2: ASortieAudio,  tounes: Toune[], indexToune: number){
-        super(audio, audioReference, audioReference2, tounes, indexToune, false);
+    constructor(audio: ASortieAudio, audioReference: ASortieAudio, audioReference2: ASortieAudio,  tounes: Toune[], indexToune: number, logs: string[]){
+        super(audio, audioReference, audioReference2, tounes, indexToune, false, logs);
     }
 
     protected override modifierAudios(progression: number, tempsApresDebut: number, tempsAvantFin: number, tempsiDebutaudio1: number, tempsiDebutaudio2: number): void {

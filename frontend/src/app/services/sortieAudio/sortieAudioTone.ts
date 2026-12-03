@@ -19,7 +19,7 @@ export class SortieAudioTone extends ASortieAudio{
         this.audioTime.volume = 0;
     }
 
-    override play(): void {
+    override play(logs: string[]): void {
         console.log("playyyy "+this.titre)
         this.audio.disconnect();
         this.audio.connect(this.filter);
