@@ -8,7 +8,7 @@ export class SortieAudioSoundTouch extends ASortieAudio{
     soundTouch!: SoundTouchNode;
     private pitchValue: number = 0;
 
-    constructor(audioContext: AudioContext){
+    constructor(audioContext: AudioContext, yo: boolean){
         super(audioContext);
         this.audio = new Audio();
         this.audio.crossOrigin = "anonymous";
@@ -29,11 +29,14 @@ export class SortieAudioSoundTouch extends ASortieAudio{
             this.soundTouch = new SoundTouchNode({
                 context: this.audioContext
             });
+            if(yo){
             this.audioMediaSource.connect(this.audioContext.destination);
-            // this.audioMediaSource.connect(this.soundTouch);
-            // this.soundTouch.connect(this.audioFilter);
-            // this.audioFilter.connect(analyser);
-            // analyser.connect(this.audioContext.destination);
+            }else{
+            this.audioMediaSource.connect(this.soundTouch);
+            this.soundTouch.connect(this.audioFilter);
+            this.audioFilter.connect(analyser);
+            analyser.connect(this.audioContext.destination);
+            }
 
             this.audio.preservesPitch = true;
         });

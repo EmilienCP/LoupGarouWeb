@@ -31,8 +31,8 @@ export class AudiodjService {
   filtres: Filtre[] = [];
 
   constructor(private communicationService: CommunicationService) {
-    this.audio = new SortieAudioSoundTouch(this.audioContext);
-    this.audio2 = new SortieAudioSoundTouch(this.audioContext);
+    this.audio = new SortieAudioSoundTouch(this.audioContext, true);
+    this.audio2 = new SortieAudioSoundTouch(this.audioContext, false);
   }
 
   onInit(){
