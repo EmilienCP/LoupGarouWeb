@@ -124,7 +124,6 @@ export abstract class Transitions{
 
     protected triggerDebut(){
         this.audio.setVolume(0);
-        this.audio2.play(this.logs);
     }
 
 

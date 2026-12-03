@@ -35,9 +35,6 @@ export class SortieAudioSoundTouch extends ASortieAudio{
             this.audioFilter.connect(analyser);
             analyser.connect(this.audioContext.destination);
             }else{
-            this.audioMediaSource.connect(this.soundTouch);
-            this.soundTouch.connect(this.audioFilter);
-            this.audioFilter.connect(analyser);
             analyser.connect(this.audioContext.destination);
             }
 
