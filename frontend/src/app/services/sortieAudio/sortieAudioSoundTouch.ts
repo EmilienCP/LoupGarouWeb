@@ -39,15 +39,14 @@ export class SortieAudioSoundTouch extends ASortieAudio{
     }
 
     override play(logs: string[]): void {
-        console.log("play", this.titre);
+        logs.push(`Context avant: ${this.audioContext.state}`);
 
-        this.audioContext.resume()
-            .then(() => {
-                logs.push(`AudioContext après resume: ${this.audioContext.state}`);
+        const resumePromise = this.audioContext.resume();
+        const playPromise = this.audio.play();
 
-                return this.audio.play();
-            })
+        Promise.all([resumePromise, playPromise])
             .then(() => {
+                logs.push(`Context après: ${this.audioContext.state}`);
                 logs.push("Lecture démarrée");
                 logs.push(`Paused: ${this.audio.paused}`);
                 logs.push(`ReadyState: ${this.audio.readyState}`);
@@ -55,7 +54,7 @@ export class SortieAudioSoundTouch extends ASortieAudio{
                 logs.push(`Muted: ${this.audio.muted}`);
             })
             .catch(err => {
-                logs.push(`Erreur lecture: ${err.name} - ${err.message}`);
+                logs.push(`Erreur: ${err.name} - ${err.message}`);
             });
     }
 
