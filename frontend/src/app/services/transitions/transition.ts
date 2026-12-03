@@ -233,7 +233,7 @@ export abstract class Transitions{
         const diffPourcentages: number = pourcentageAvantProchainTemps2-pourcentageAvantProchainTemps;
         
         let dividende: number = (tempsAvantProchainTemps2)/(tempsAvantProchainTemps)
-        //if(dividende<0.75 || dividende>1.25){
+        if(dividende<0.75 || dividende>1.25){
             console.log("pas normal")
             console.log("indexAudio1", indexAudio1)
             console.log("indexAudio2", indexAudio2)
@@ -249,7 +249,7 @@ export abstract class Transitions{
             console.log("pourcentageAvantProchainTemps2", pourcentageAvantProchainTemps2)
             console.log("diffPourcentages", diffPourcentages)
             dividende = Math.max(Math.min(dividende, 1.25), 0.75)
-        //}
+        }
         console.log(dividende, progression);
         const rateAudio1: number = ((this.touneSuivante!.tempo-this.touneCourante.tempo)*progression+this.touneCourante.tempo)/this.touneCourante.tempo;
         this.audio.setPlaybackRate(rateAudio1)

@@ -41,7 +41,8 @@ export class SortieAudioSoundTouch extends ASortieAudio{
 
     override play(): void {
         console.log("play" , this.titre);
-        this.audio.play();
+        this.audio.play().then(() => console.log("Lecture démarrée"))
+        .catch(err => console.error("Erreur play():", err));;
     }
     override pause(): void {
         console.log("`pause`" , this.titre);
@@ -59,6 +60,7 @@ export class SortieAudioSoundTouch extends ASortieAudio{
     override preparerToune(path: string, timeUpdate: any, finished: any, logOutPut: any, logs:string[], titre: string): void  {
         super.preparerToune(path, timeUpdate, finished, logOutPut, logs, titre);
         this.audio.src = path;
+        console.log("yooooooooooooooooo");
         this.audio.oncanplay = ()=>{
             logOutPut();
             this.audio.oncanplay = ()=>{};
