@@ -29,11 +29,11 @@ export class SortieAudioSoundTouch extends ASortieAudio{
             this.soundTouch = new SoundTouchNode({
                 context: this.audioContext
             });
-
-            this.audioMediaSource.connect(this.soundTouch);
-            this.soundTouch.connect(this.audioFilter);
-            this.audioFilter.connect(analyser);
-            analyser.connect(this.audioContext.destination);
+            this.audioMediaSource.connect(this.audioContext.destination);
+            // this.audioMediaSource.connect(this.soundTouch);
+            // this.soundTouch.connect(this.audioFilter);
+            // this.audioFilter.connect(analyser);
+            // analyser.connect(this.audioContext.destination);
 
             this.audio.preservesPitch = true;
         });
