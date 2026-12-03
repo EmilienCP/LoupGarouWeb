@@ -29,11 +29,10 @@ export class SortieAudioSoundTouch extends ASortieAudio{
             this.soundTouch = new SoundTouchNode({
                 context: this.audioContext
             });
-            this.audioMediaSource.connect(this.audioContext.destination);
-            // this.audioMediaSource.connect(this.soundTouch);
-            // this.soundTouch.connect(this.audioFilter);
-            // this.audioFilter.connect(analyser);
-            // analyser.connect(this.audioContext.destination);
+            this.audioMediaSource.connect(this.soundTouch);
+            this.soundTouch.connect(this.audioFilter);
+            this.audioFilter.connect(analyser);
+            analyser.connect(this.audioContext.destination);
 
             this.audio.preservesPitch = true;
         });
@@ -41,9 +40,6 @@ export class SortieAudioSoundTouch extends ASortieAudio{
 
     override play(logs: string[]): void {
         console.log("play", this.titre);
-
-        logs.push("PLAY: clic détecté");
-        logs.push(`AudioContext avant resume: ${this.audioContext.state}`);
 
         this.audioContext.resume()
             .then(() => {
@@ -57,7 +53,6 @@ export class SortieAudioSoundTouch extends ASortieAudio{
                 logs.push(`ReadyState: ${this.audio.readyState}`);
                 logs.push(`Volume: ${this.audio.volume}`);
                 logs.push(`Muted: ${this.audio.muted}`);
-                logs.push(`CurrentTime: ${this.audio.currentTime}`);
             })
             .catch(err => {
                 logs.push(`Erreur lecture: ${err.name} - ${err.message}`);
