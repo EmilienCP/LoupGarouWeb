@@ -41,7 +41,17 @@ export class SortieAudioSoundTouch extends ASortieAudio{
 
     override play(logs: string[]): void {
         console.log("play" , this.titre);
-        this.audio.play().then(() => logs.push("Lecture démarrée"))
+        this.audio.play().then(() =>{
+            logs.push("Lecture démarrée")
+            logs.push("PLAY: clic détecté");
+
+            logs.push(`AudioContext: ${this.audioContext.state}`);
+            logs.push(`Paused: ${this.audio.paused}`);
+            logs.push(`ReadyState: ${this.audio.readyState}`);
+            logs.push(`Volume: ${this.audio.volume}`);
+            logs.push(`Muted: ${this.audio.muted}`);
+            logs.push(`CurrentTime: ${this.audio.currentTime}`);
+        })
         .catch(err => logs.push("Erreur play(): " + err));;
     }
     override pause(): void {
