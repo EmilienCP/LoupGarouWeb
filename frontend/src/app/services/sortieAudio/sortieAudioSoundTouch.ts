@@ -40,20 +40,30 @@ export class SortieAudioSoundTouch extends ASortieAudio{
     }
 
     override play(logs: string[]): void {
-        console.log("play" , this.titre);
-        this.audio.play().then(() =>{
-            logs.push("Lecture démarrée")
-            logs.push("PLAY: clic détecté");
+        console.log("play", this.titre);
 
-            logs.push(`AudioContext: ${this.audioContext.state}`);
-            logs.push(`Paused: ${this.audio.paused}`);
-            logs.push(`ReadyState: ${this.audio.readyState}`);
-            logs.push(`Volume: ${this.audio.volume}`);
-            logs.push(`Muted: ${this.audio.muted}`);
-            logs.push(`CurrentTime: ${this.audio.currentTime}`);
-        })
-        .catch(err => logs.push("Erreur play(): " + err));;
+        logs.push("PLAY: clic détecté");
+        logs.push(`AudioContext avant resume: ${this.audioContext.state}`);
+
+        this.audioContext.resume()
+            .then(() => {
+                logs.push(`AudioContext après resume: ${this.audioContext.state}`);
+
+                return this.audio.play();
+            })
+            .then(() => {
+                logs.push("Lecture démarrée");
+                logs.push(`Paused: ${this.audio.paused}`);
+                logs.push(`ReadyState: ${this.audio.readyState}`);
+                logs.push(`Volume: ${this.audio.volume}`);
+                logs.push(`Muted: ${this.audio.muted}`);
+                logs.push(`CurrentTime: ${this.audio.currentTime}`);
+            })
+            .catch(err => {
+                logs.push(`Erreur lecture: ${err.name} - ${err.message}`);
+            });
     }
+
     override pause(): void {
         console.log("`pause`" , this.titre);
         this.audio.pause();
