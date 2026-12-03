@@ -62,6 +62,7 @@ export abstract class Transitions{
     }
 
     timeUpdate(enPause: boolean): boolean[]{
+        if(this.audio.paused() && this.audio2.paused()){return [false, false];}
         const snapShotCurrentTime: number = this.audio.getCurrentTime(this.touneCourante);
         if(snapShotCurrentTime < this.touneCourante.temps[1] && this.touneCourante.debut){
             if(!this.triggeredDebut){
@@ -123,6 +124,7 @@ export abstract class Transitions{
 
     protected triggerDebut(){
         this.audio.setVolume(0);
+        this.audio2.play(this.logs);
     }
 
 
