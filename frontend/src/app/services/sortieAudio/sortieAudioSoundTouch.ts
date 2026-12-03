@@ -30,7 +30,10 @@ export class SortieAudioSoundTouch extends ASortieAudio{
                 context: this.audioContext
             });
             if(yo){
-            this.audioMediaSource.connect(this.audioContext.destination);
+            this.audioMediaSource.connect(this.soundTouch);
+            this.soundTouch.connect(this.audioFilter);
+            this.audioFilter.connect(analyser);
+            analyser.connect(this.audioContext.destination);
             }else{
             this.audioMediaSource.connect(this.soundTouch);
             this.soundTouch.connect(this.audioFilter);
