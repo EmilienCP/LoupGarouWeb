@@ -5,8 +5,8 @@ export class SortieAudio1 extends ASortieAudio{
     audioMediaSource: MediaElementAudioSourceNode;
     audioFilter: BiquadFilterNode;
 
-    constructor(audioContext: AudioContext){
-        super(audioContext);
+    constructor(audioContext: AudioContext, logs: string[]){
+        super(audioContext, logs);
         this.audio = new Audio();
         this.audio.crossOrigin = "anonymous";
         this.audioMediaSource = this.audioContext.createMediaElementSource(this.audio);
@@ -20,7 +20,7 @@ export class SortieAudio1 extends ASortieAudio{
         analyser.connect(this.audioContext.destination);
     }
 
-    override play(logs: string[]): void {
+    override play(): void {
         this.audio.play();
     }
     override pause(): void {

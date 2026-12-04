@@ -3,12 +3,14 @@ import { Toune } from '../../../../../common/toune';
 export abstract class ASortieAudio{
     audioContext: AudioContext;
     titre: string;
-    constructor(audioContext: AudioContext){
+    logs: string[] = [];
+    constructor(audioContext: AudioContext, logs: string[]){
         this.audioContext = audioContext
         this.titre= "";
+        this.logs = logs;
     }
 
-    abstract play(logs: string[]): void
+    abstract play(): void
     abstract pause(): void
 
     abstract testLoad(): Promise<void>

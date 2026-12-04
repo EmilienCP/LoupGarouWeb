@@ -31,8 +31,8 @@ export class AudiodjService {
   filtres: Filtre[] = [];
 
   constructor(private communicationService: CommunicationService) {
-    this.audio = new SortieAudioSoundTouch(this.audioContext, true);
-    this.audio2 = new SortieAudioSoundTouch(this.audioContext, false);
+    this.audio = new SortieAudioSoundTouch(this.audioContext, this.logs);
+    this.audio2 = new SortieAudioSoundTouch(this.audioContext, this.logs);
   }
 
   onInit(){
@@ -109,15 +109,15 @@ export class AudiodjService {
   jouerTheme() {
     console.log("jouer theme")
     if(!this.enpause[0] && !this.enpause[1]){
-      this.audio.play(this.logs);
+      this.audio.play();
     }
     if(this.enpause[0]){
       this.enpause[0] = false;
-      this.audio.play(this.logs);
+      this.audio.play();
     }
     if(this.enpause[1]){
       this.enpause[1] = false;
-      this.audio2.play(this.logs);
+      this.audio2.play();
     }
   }
 

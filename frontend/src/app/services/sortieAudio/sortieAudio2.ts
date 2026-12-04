@@ -7,8 +7,8 @@ export class SortieAudio2 extends ASortieAudio{
     currentTime: number = 0;
     entrainDeJouer: boolean = false;
 
-    constructor(audioContext: AudioContext){
-        super(audioContext);
+    constructor(audioContext: AudioContext, logs: string[]){
+        super(audioContext, logs);
         this.htmlAudio = new Audio();
         this.htmlAudio.crossOrigin = "anonymous";
         this.audio = this.audioContext.createBufferSource();
@@ -52,7 +52,7 @@ export class SortieAudio2 extends ASortieAudio{
         console.log("play")
     }
 
-    override play(logs: string[]): void {
+    override play(): void {
         this.audio.start(this.currentTime);
         this.entrainDeJouer = true;
     }
@@ -117,7 +117,7 @@ export class SortieAudio2 extends ASortieAudio{
         this.currentTime = value;
         if(this.entrainDeJouer){
             this.pause();
-            this.play([]);
+            this.play();
         }
     }
     override setVolume(value: number): void {

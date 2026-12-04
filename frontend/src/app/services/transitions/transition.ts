@@ -77,7 +77,6 @@ export abstract class Transitions{
         //     this.audio.setCurrentTime(snapShotCurrentTime+16, this.touneCourante);
         // }
         if(!this.loopCommence && snapShotCurrentTime > this.touneCourante.temps[2]){
-            console.log("dedans", snapShotCurrentTime)
             return this.ajustementTransition(enPause, snapShotCurrentTime);
         }
         if(this.loopCommence){
@@ -138,7 +137,7 @@ export abstract class Transitions{
             if(this.loop){
                 this.audio2.setCurrentTime(this.touneSuivante!.tempsLoopDebut![0]+snapShotCurrentTime-this.touneCourante.temps[2], this.touneSuivante!);
                 this.audio.setCurrentTime(this.touneCourante.tempsLoopFin![0]+snapShotCurrentTime-this.touneCourante.temps[2], this.touneCourante, ()=>{
-                    this.audio2.play(this.logs);
+                    this.audio2.play();
                 });
                 this.loopCommence = true;
             } else {
@@ -148,7 +147,7 @@ export abstract class Transitions{
                     this.touneCourante.temps[2]
                 );
                 this.audio2.setCurrentTime(this.touneSuivante!.temps[0]+snapShotCurrentTime-this.touneCourante.temps[2], this.touneSuivante!);
-                this.audio2.play(this.logs);
+                this.audio2.play();
             }
             return [true, false];
         }
@@ -162,7 +161,6 @@ export abstract class Transitions{
             this.triggeredTransition = true;
             return this.triggerTransition(partirLaudio);
         }
-        console.log("dans ajustement transitions")
         let longueurMin: number =this.touneCourante.temps[3]-this.touneCourante.temps[2];
         if(this.touneSuivante){
           let longueurDebutProchaineToune: number = this.touneSuivante.temps[1]-this.touneSuivante.temps[0];

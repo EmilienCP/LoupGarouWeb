@@ -10,8 +10,8 @@ export class SortieAudioTone extends ASortieAudio{
     idShedule: number = -1;
     pitch: number = 0;
 
-    constructor(audioContext: AudioContext){
-        super(audioContext);
+    constructor(audioContext: AudioContext, logs: string[]){
+        super(audioContext, logs);
         this.audio = new Tone.Player();
         this.filter = new Tone.Filter(0, "highpass");
         this.pitchshift = new Tone.PitchShift(0);
@@ -19,7 +19,7 @@ export class SortieAudioTone extends ASortieAudio{
         this.audioTime.volume = 0;
     }
 
-    override play(logs: string[]): void {
+    override play(): void {
         console.log("playyyy "+this.titre)
         this.audio.disconnect();
         this.audio.connect(this.filter);
