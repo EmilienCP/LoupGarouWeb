@@ -71,10 +71,6 @@ export abstract class Transitions{
             }
             this.ajustementDebut(snapShotCurrentTime);
         }
-        if(snapShotCurrentTime > this.touneCourante.temps[1] && this.audio2.paused()){
-            this.audio2.setVolume(1);
-            this.audio2.play(this.logs);
-        }
         // if(snapShotCurrentTime > this.touneCourante.temps[1]+8 && this.touneCourante.temps[2]-30>snapShotCurrentTime){
         //     console.log("entree3")
         //     console.log(snapShotCurrentTime, this.touneCourante.temps[1], this.touneCourante.temps[2]);

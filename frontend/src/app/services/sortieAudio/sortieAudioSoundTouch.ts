@@ -119,13 +119,13 @@ export class SortieAudioSoundTouch extends ASortieAudio{
 
     override setVolume(value: number): void{
         this.audio.volume = -((value-1)**2)+1
-        console.log("volume",this.audio.volume, this.titre)
+        //console.log("volume",this.audio.volume, this.titre)
     }
 
     override setFrequencyType(high: boolean): void {
         this.audioFilter.type = high ? 'highpass' : 'lowpass';
 
-        console.log( "type " + this.audioFilter.type + " " + this.titre);
+        //console.log( "type " + this.audioFilter.type + " " + this.titre);
     }
 
     override setFrequencyValue(value: number): void {
@@ -156,19 +156,19 @@ export class SortieAudioSoundTouch extends ASortieAudio{
             0.02
         );
 
-        console.log("frequence " + Math.round(frequency) + " titre " + this.titre);
+        //console.log("frequence " + Math.round(frequency) + " titre " + this.titre);
     }
 
     override setPlaybackRate(value: number): void {
         this.audio.playbackRate = value;
-        console.log("rate", value);
+        //console.log("rate", value);
     }
 
     override setPitch(value: number): void {
         this.pitchValue = value;
         const pitchRatio = Math.pow(2, value / 12);
         this.soundTouch.pitch.value = pitchRatio;
-        console.log("pitch", this.soundTouch.pitch);
+        //console.log("pitch", this.soundTouch.pitch);
     }
 
     override getPitch(): number {
