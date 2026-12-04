@@ -224,7 +224,7 @@ export class AudiodjService {
           this.changerTitres(indexToune+1);
         }
         if(reponses[1]){
-          this.preparerToune(indexToune+2, audio);
+          //this.preparerToune(indexToune+2, audio);
         }
     }, ()=>{
       if(this.tounes[indexToune-1] !== undefined && this.tounes[indexToune-1].transition == Transition.LOOP_SWITCH_LOW){
