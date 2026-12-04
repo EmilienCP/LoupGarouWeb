@@ -29,20 +29,17 @@ export class SortieAudioSoundTouch extends ASortieAudio{
             this.soundTouch = new SoundTouchNode({
                 context: this.audioContext
             });
-            if(yo){
             this.audioMediaSource.connect(this.soundTouch);
             this.soundTouch.connect(this.audioFilter);
             this.audioFilter.connect(analyser);
             analyser.connect(this.audioContext.destination);
-            }else{
-            analyser.connect(this.audioContext.destination);
-            }
 
             this.audio.preservesPitch = true;
         });
     }
 
     override play(logs: string[]): void {
+        logs.push(`play `+this.titre);
         logs.push(`Context avant: ${this.audioContext.state}`);
 
         const resumePromise = this.audioContext.resume();
