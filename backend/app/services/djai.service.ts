@@ -29,20 +29,40 @@ export class DJAIService {
            }
         })
 
-        const fetchresponse = await fetchapi.json();
-        if(fetchresponse.status === "ok"){
-            if(ajouterDansFichier){
-                let index: number =this.tounes.map((toune)=>toune.videoId).indexOf(videoId);
-                this.tounes[index].link = fetchresponse.link;
-                this.tounes[index].titre = fetchresponse.title;
-                this.tounes[index].duration = fetchresponse.duration;
-                this.ecrireFichier();
+        let fetchresponse: any;
+
+        for (let i = 0; i < 10; i++) {
+            const response = await fetch(
+                `https://youtube-mp36.p.rapidapi.com/dl?id=${videoId}`,
+                {
+                    method: "GET",
+                    headers: {
+                        "X-RapidAPI-Key": process.env.RAPIDAPI_KEY!,
+                        "X-RapidAPI-Host": "youtube-mp36.p.rapidapi.com"
+                    }
+                }
+            );
+
+            fetchresponse = await response.json();
+
+            if (fetchresponse.status === "ok") {
+                break;
             }
-            return fetchresponse;
-        } else {
-            console.log("erreur: ", fetchresponse);
-           return undefined;
+
+            if (fetchresponse.status !== "processing") {
+                console.log("Erreur:", fetchresponse);
+                return undefined;
+            }
+
+            await new Promise(resolve => setTimeout(resolve, 2000));
         }
+
+        if (fetchresponse.status !== "ok") {
+            console.log("Conversion toujours en cours après 20 secondes");
+            return undefined;
+        }
+
+        return fetchresponse;
     }
 
     async creerNouvelleToune(toune: Toune){

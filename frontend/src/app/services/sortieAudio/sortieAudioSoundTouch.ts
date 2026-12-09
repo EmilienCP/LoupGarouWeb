@@ -1,5 +1,5 @@
 import { ASortieAudio } from "./AsortieAudio";
-import { SoundTouchNode } from '@soundtouchjs/audio-worklet';
+import type { SoundTouchNode } from '@soundtouchjs/audio-worklet';
 
 export class SortieAudioSoundTouch extends ASortieAudio{
     audio: HTMLAudioElement;
@@ -20,24 +20,27 @@ export class SortieAudioSoundTouch extends ASortieAudio{
         this.audioFilter.type = 'lowpass';
         this.audioFilter.frequency.value = 20000;
         this.audioGain = this.audioContext.createGain();
-        const processorUrl = new URL(
-            '@soundtouchjs/audio-worklet/processor',
-            import.meta.url
-        ).href;
-        SoundTouchNode.register(
-            this.audioContext,
-            processorUrl
-        ).then(()=>{
-            this.soundTouch = new SoundTouchNode({
-                context: this.audioContext
-            });
-            this.audioMediaSource.connect(this.soundTouch);
-            this.soundTouch.connect(this.audioFilter);
-            this.audioFilter.connect(this.audioGain);
-            this.audioGain.connect(analyser);
-            analyser.connect(this.audioContext.destination);
+        //doit etre importé ici, sinon le cell plante lorsque nous sommes en http pas sécurisé
+        import('@soundtouchjs/audio-worklet').then(({SoundTouchNode})=>{
+            const processorUrl = new URL(
+                '@soundtouchjs/audio-worklet/processor',
+                import.meta.url
+            ).href;
+            SoundTouchNode.register(
+                this.audioContext,
+                processorUrl
+            ).then(()=>{
+                this.soundTouch = new SoundTouchNode({
+                    context: this.audioContext
+                });
+                this.audioMediaSource.connect(this.soundTouch);
+                this.soundTouch.connect(this.audioFilter);
+                this.audioFilter.connect(this.audioGain);
+                this.audioGain.connect(analyser);
+                analyser.connect(this.audioContext.destination);
 
-            this.audio.preservesPitch = true;
+                this.audio.preservesPitch = true;
+            });
         });
     }
 
@@ -78,7 +81,6 @@ export class SortieAudioSoundTouch extends ASortieAudio{
     override preparerToune(path: string, timeUpdate: any, finished: any, logOutPut: any, logs:string[], titre: string): void  {
         super.preparerToune(path, timeUpdate, finished, logOutPut, logs, titre);
         this.audio.src = path;
-        console.log("yooooooooooooooooo");
         this.audio.oncanplay = ()=>{
             logOutPut();
             this.audio.oncanplay = ()=>{};
