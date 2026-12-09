@@ -42,7 +42,7 @@
     <div></div>
     <mat-slide-toggle style = "display:flex; align-items: center; justify-content: center;" (change) = "switchVillageoisVillageois()"  [(ngModel)]="modeVillageoisVillageois" [disabled] = "idAppareil !== 0"></mat-slide-toggle>
   </div>
-  @for (pref of nomsPersonnages; track pref; let i = $index) {
+  @for (pref of nomsPersonnages; track $index; let i = $index) {
     <div style = "display: grid; grid-template-columns: 43% 12% 15% 30%; height: 100%;min-height: 50px;">
       <button class = "lgBlanc lgTexte boutonRole" style = "margin-top: 5%; background-color: transparent; border: none;" (click) = "descriptionRole(preferenceEnRole(i))">{{getNomRole(i)}}</button>
       <button class = "boutonRole" style = "background-color: transparent; border: none;" (click) = "descriptionRole(preferenceEnRole(i))">

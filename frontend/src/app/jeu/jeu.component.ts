@@ -136,7 +136,7 @@ export class JeuComponent implements OnInit {
     this.permetOnglets = true;
     if(component instanceof InformationsComponent){
       this.route.queryParams.subscribe(params =>{
-        if(JSON.parse(params["infoEvenement"]) && (JSON.parse(params["infoEvenement"]) as InfoEvenement).evenement == EvenementDeGroupe.INTRO_HISTOIRE){
+        if(params["infoEvenement"] &&(JSON.parse(params["infoEvenement"]) as InfoEvenement).evenement == EvenementDeGroupe.INTRO_HISTOIRE){
           this.permetOnglets = false;
         }
       })

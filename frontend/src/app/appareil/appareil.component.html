@@ -1,5 +1,5 @@
 <div class = "lgTexte" style = "margin-bottom: 5px; margin-left: 5px; width: 150px;min-height: 50px;background-color:#AA4444; display:flex; align-items: center; flex-wrap: wrap; justify-content: center">
-    @for (info of appareil.noms; track info; let j = $index) {
+    @for (info of appareil.noms; track $index; let j = $index) {
         <div style = "width:100%">
         @if (appareil.noms.length < 2) {
             <div style ="display: grid;grid-template-columns: 100%;grid-template-rows: auto auto;">

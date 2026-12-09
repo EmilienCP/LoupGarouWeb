@@ -5,7 +5,7 @@
       <div style = "width: 100%;">
         <p style = "width: 100%; font-size: 70%;">Personnages Restants</p>
         <div style = "height: 100%; width:100%; overflow-y: auto;">
-          @for (role of rolesVivants; track role; let i = $index) {
+          @for (role of rolesVivants; track $index; let i = $index) {
             <p class = "boutonhover" style = "width: 100%; font-size: 70%; border: none; margin: 0; padding: 0;" (click) = "voirRoleVivant(i)">{{role}}</p>
           }
         </div>
@@ -13,7 +13,7 @@
       <div style = "width: 100%;">
         <p style = "width: 100%; font-size: 70%;">Personnages Éliminés</p>
         <div style = "height: 100%; width: 100%; overflow-y: auto;">
-          @for (role of rolesMorts; track role; let i = $index) {
+          @for (role of rolesMorts; track $index; let i = $index) {
             <p class = "boutonhover" style = "width: 100%; font-size: 70%; border: none;margin: 0; padding: 0;" (click) = "voirRoleMort(i)">{{role}}</p>
           }
         </div>

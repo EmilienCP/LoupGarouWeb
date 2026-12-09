@@ -1,6 +1,6 @@
 @if (animationFinie) {
   <div @Fond style = "width: 100%; height: 100%; position: absolute;">
-    @for (_ of [].constructor(8); track _; let i = $index) {
+    @for (_ of [].constructor(8); track $index; let i = $index) {
       <div class="image" [style]="'background-image:url(../../assets/soleilTentative' + (i) + '.jpg);width: 100%; height: 100%;background-size: cover;background-repeat: unset;position:absolute'"></div>
     }
   </div>

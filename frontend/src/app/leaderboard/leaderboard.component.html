@@ -15,7 +15,7 @@
       <p class="lgTexte" style = "font-size: 80%;">Points Gagnés</p>
     </div>
     <div style="height: 88%;overflow-y: auto;margin-top: 2%;">
-      @for (info of infos; track info; let i = $index) {
+      @for (info of infos; track $index; let i = $index) {
         <div style = "display:grid; grid-template-columns: 20% 30% 25% 25%; margin-top: 2%; height: 35px;">
           @if (i==0 || (info.points==infos[0].points)) {
             <div style = "display: flex; align-items: center; justify-content: center;">

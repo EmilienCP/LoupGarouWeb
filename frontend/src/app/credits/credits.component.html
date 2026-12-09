@@ -1,8 +1,8 @@
 @if (!isInfoAppareil) {
   <div @texte class = "lgAbsolu lgTexte" style = "height: 100%; width: 100%; visibility: hidden;font-size: 100%;">
-    @for (listeTexte of matriceTexte; track listeTexte) {
+    @for (listeTexte of matriceTexte; track $index) {
       <div style = "margin-bottom: 45%;">
-        @for (texte of listeTexte; track texte; let i = $index) {
+        @for (texte of listeTexte; track $index; let i = $index) {
           <p [style] = "'margin-bottom: 5%;font-size:'+(i==0?'150':'90')+'%;'">{{texte}}</p>
         }
       </div>

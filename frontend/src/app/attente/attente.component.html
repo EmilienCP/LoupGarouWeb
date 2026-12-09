@@ -8,7 +8,7 @@
 }
 @if (!isInfoAppareil) {
   <div class = "lgAbsolu" style = "top: 50%; width: 100%; height: 40%; overflow-y: auto;">
-    @for (nom of nomsEnAttente; track nom) {
+    @for (nom of nomsEnAttente; track $index) {
       <p class = "lgTexte" style = " font-size: 90%;">{{nom}}</p>
     }
   </div>

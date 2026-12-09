@@ -1,6 +1,6 @@
-@for (historique of historiqueEvenements; track historique) {
+@for (historique of historiqueEvenements; track $index) {
   <div style = "margin-top: 8%;">
-    @for (hist of historique; track hist) {
+    @for (hist of historique; track $index) {
       <div class = "lgTexte" style = "font-size: 90%;">{{hist}}</div>
     }
   </div>

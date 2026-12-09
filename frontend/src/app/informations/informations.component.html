@@ -4,9 +4,9 @@
 @if (!isInfoAppareil) {
   <div #scrollMe class = "lgAbsolu" style = "font-size:110%;top: 15%; width: 70%; left:15%; overflow-y: auto; height: 50%; scrollbar-width: none;" [scrollTop]="histo.offsetHeight">
     <div #histo>
-      @for (hist of historiqueEvenements; track hist) {
+      @for (hist of historiqueEvenements; track $index) {
         <div class = "lgTexte" style = "margin-bottom: 10%;">
-          @for (h of hist; track h) {
+          @for (h of hist; track $index) {
             <div class = "lgTexte">{{h}}</div>
           }
         </div>
@@ -18,7 +18,7 @@
     <div #test style = "height: 100%;">
       <div style = "display: flex;justify-content: center;align-items: center;height: 60%;">
         <div style = "margin: auto;">
-          @for (t of textePrincipal; track t) {
+          @for (t of textePrincipal; track $index) {
             <div class = "lgTexte">{{t}}</div>
           }
         </div>

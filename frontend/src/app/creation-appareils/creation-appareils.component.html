@@ -10,7 +10,7 @@
 @if (!focusAppareil) {
   <p class = "lgTexte lgBlanc lgAbsolu" style = "left: 30%;width:40%; font-size: 70%;">Appareils connectés :</p>
   <div class = "lgAbsolu" style = "display: flex; width: 80%; margin-left: 10%; flex-direction: column; align-items: center; top: 15%; overflow-y: auto; overflow-x: hidden;">
-    @for (appareil of appareilsConnectes; track appareil; let i = $index) {
+    @for (appareil of appareilsConnectes; track $index; let i = $index) {
       <div class = "lgTexte" [style] = "'margin-bottom: 5px; width: 100%;background-color:'+(i==idAppareil?'#AA4444':'red')+'; display:flex; align-items: center; justify-content:space-evenly;'">
         @if (idAppareil != -1 && idMeneurDeJeu == i) {
           <div class = "lgTexte lgBlanc" style = "font-size: clamp(10%, 100%, 30px);">(meneur de jeu)</div>
@@ -27,7 +27,7 @@
         }
         @if (i != communicationService.infoPartie.idMeneurDeJeu) {
           <div style = "display: flex; flex-direction: column; align-items: center; justify-content: center;" (click) = "focus()">
-            @for (info of appareil.noms; track info; let j = $index) {
+            @for (info of appareil.noms; track $index; let j = $index) {
                     <div style = "font-size:clamp(10%, 100%, 30px); color: white;">{{info}}</div>
             }
           </div>
