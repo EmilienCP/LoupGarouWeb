@@ -67,6 +67,9 @@ export class AudiodjService {
       this.tounes.unshift(touneEnPremier);
       this.tounes[0].transition = Transition.FONDU;
       this.tounes[1].transition = Transition.FONDU;
+      this.tounes[2].transition = Transition.FONDU;
+      this.tounes[3].transition = Transition.FONDU;
+      this.tounes[4].transition = Transition.FONDU;
 
       this.tounes[0].debut = true;
     })
@@ -74,32 +77,10 @@ export class AudiodjService {
   }
 
   init(){
-    // this.audio.src = "https://malpha.123tokyo.xyz/get.php/5/1e/H7rhMqTQ4WI.mp3?cid=MmEwMTo0Zjg6YzAxMDo5ZmE2OjoxfE5BfERF&h=mIbDaTJBYHYbMpB-T8qJSw&s=1704951341&n=Khaled%20-%20C%27est%20la%20vie%20%28Clip%20officiel%29";
-    // this.audio.load();
-    // fetch("https://dl.dropboxusercontent.com/s/1cdwpm3gca9mlo0/kick.mp3")
-    // // fetch("https://youtube-mp36.p.rapidapi.com/dl?id=H7rhMqTQ4WI")
-    // .then(resp => resp.arrayBuffer())
-    // .then(buf => this.audioContext.decodeAudioData(buf))
-    // .then(audioBuffer => {
-    //   const source = this.audioContext.createBufferSource();
-    //   source.buffer = audioBuffer;
-    //   //source.detune.value = 400;
-    //   source.playbackRate.value = 0.1;
-    //   source.loop = true;
-    //   source.start(0);
-    //   const streamNode = this.audioContext.createMediaStreamDestination();
-    //   source.connect(streamNode);
-    //   this.audio.controls = true;
-    //   document.body.appendChild(this.audio);
-    //   this.audio.srcObject = streamNode.stream;
-    //   this.audio.play();
-    //   console.log("play")
-    // })
-    // .catch(console.error);
-    //this.audio.testLoad();
     this.preparerToune(0, this.audio);
     this.preparerToune(1, this.audio2);
     this.changerTitres(0)
+    this.audio.setVolume(0);
   }
 
   getPret(): boolean{
@@ -133,7 +114,6 @@ export class AudiodjService {
     console.log("preparer toune "+toune.titre);
     if(toune){
       if(toune.link){
-        console.log("steaaaaakkkkk", toune.link);
         fetch(toune.link, {
             method: 'GET',
             headers: {
@@ -224,7 +204,7 @@ export class AudiodjService {
           this.changerTitres(indexToune+1);
         }
         if(reponses[1]){
-          //this.preparerToune(indexToune+2, audio);
+          this.preparerToune(indexToune+2, audio);
         }
     }, ()=>{
       if(this.tounes[indexToune-1] !== undefined && this.tounes[indexToune-1].transition == Transition.LOOP_SWITCH_LOW){

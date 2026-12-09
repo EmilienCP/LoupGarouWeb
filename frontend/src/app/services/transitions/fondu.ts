@@ -9,7 +9,7 @@ export class Fondu extends Transitions{
     }
 
     protected override modifierAudios(progression: number, tempsApresDebut: number, tempsAvantFin: number, tempsiDebutaudio1: number, tempsiDebutaudio2: number): void {
-        //this.modifierTempos(progression, tempsiDebutaudio1, tempsiDebutaudio2);
+        this.modifierTempos(progression, tempsiDebutaudio1, tempsiDebutaudio2);
         this.modifierVolumes(progression);
     }
 

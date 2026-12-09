@@ -203,54 +203,41 @@ export abstract class Transitions{
 
     protected modifierTempos(progression: number, tempsiDebutaudio1: number, tempsiDebutaudio2: number){
 
-        const indexAudio1: number = this.audio.getCurrentTime(this.touneCourante);
+        const indexAudio1: number = this.audio.getCurrentTime(this.touneCourante)+0.1;
         const indexAudio2: number = this.audio2.getCurrentTime(this.touneSuivante!);
 
-        
-
-        const tempsTempsPrecedant: number = this.touneCourante.tempsi[Math.floor(indexAudio1)]
-        const tempsTempsProchain: number = this.touneCourante.tempsi[Math.floor(indexAudio1)+1]
-        let tempsTempsPrecedant2: number = this.touneSuivante!.tempsi[Math.floor(indexAudio2)]
-        let tempsTempsProchain2: number = this.touneSuivante!.tempsi[Math.floor(indexAudio2)+1]
 
         //ici, gere le cas ou les deux audios tombent exactement entre deux beats
         const distanceparcourueAudio1: number = Math.floor(indexAudio1)-tempsiDebutaudio1;
         const distanceparcourueAudio2: number = Math.floor(indexAudio2)-tempsiDebutaudio2;
+
+        let nextTempsAudio1: number = Math.ceil(indexAudio1);
+        let nextTempsAudio2: number = Math.ceil(indexAudio2);
         if(distanceparcourueAudio1 !== distanceparcourueAudio2){
-            const nouvelIndexAudio2: number = indexAudio2+distanceparcourueAudio1-distanceparcourueAudio2;
-            tempsTempsPrecedant2 = this.touneSuivante!.tempsi[Math.floor(nouvelIndexAudio2)]
-            tempsTempsProchain2 = this.touneSuivante!.tempsi[Math.floor(nouvelIndexAudio2)+1]
+            nextTempsAudio2 = nextTempsAudio2+distanceparcourueAudio1-distanceparcourueAudio2;
         }
 
-        const tempsEnVraiTemps: number = ((tempsTempsProchain-tempsTempsPrecedant)*(indexAudio1-Math.floor(indexAudio1)))+tempsTempsPrecedant;
-        const tempsAvantProchainTemps: number = tempsTempsProchain-tempsEnVraiTemps;
-        const pourcentageAvantProchainTemps: number = tempsAvantProchainTemps/((tempsTempsProchain-tempsTempsPrecedant));
+        let pourcentageAvantProchainTemps: number = (nextTempsAudio1-indexAudio1);
+        let pourcentageAvantProchainTemps2: number = (nextTempsAudio2-indexAudio2);
 
-        const tempsEnVraiTemps2: number = ((tempsTempsProchain2-tempsTempsPrecedant2)*(indexAudio2-Math.floor(indexAudio2)))+tempsTempsPrecedant2;
-        const tempsAvantProchainTemps2: number = tempsTempsProchain2-tempsEnVraiTemps2;
-        const pourcentageAvantProchainTemps2: number = tempsAvantProchainTemps2/((tempsTempsProchain2-tempsTempsPrecedant2));
-
-        const diffPourcentages: number = pourcentageAvantProchainTemps2-pourcentageAvantProchainTemps;
+        let diffPourcentages: number = pourcentageAvantProchainTemps2-pourcentageAvantProchainTemps;
         
-        let dividende: number = (tempsAvantProchainTemps2)/(tempsAvantProchainTemps)
-        if(dividende<0.75 || dividende>1.25){
+        if(diffPourcentages<-0.25 || diffPourcentages>0.25){
             console.log("pas normal")
             console.log("indexAudio1", indexAudio1)
             console.log("indexAudio2", indexAudio2)
-            console.log("tempsTempsPrecedant", tempsTempsPrecedant)
-            console.log("tempsTempsProchain", tempsTempsProchain)
-            console.log("tempsEnVraiTemps", tempsEnVraiTemps)
-            console.log("tempsAvantProchainTemps", tempsAvantProchainTemps)
             console.log("pourcentageAvantProchainTemps", pourcentageAvantProchainTemps)
-            console.log("tempsTempsPrecedant2", tempsTempsPrecedant2)
-            console.log("tempsTempsProchain2", tempsTempsProchain2)
-            console.log("tempsEnVraiTemps2", tempsEnVraiTemps2)
-            console.log("tempsAvantProchainTemps2", tempsAvantProchainTemps2)
             console.log("pourcentageAvantProchainTemps2", pourcentageAvantProchainTemps2)
+            console.log("nextTempsAudio1", nextTempsAudio1)
+            console.log("nextTempsAudio2", nextTempsAudio2)
             console.log("diffPourcentages", diffPourcentages)
-            dividende = Math.max(Math.min(dividende, 1.25), 0.75)
+            diffPourcentages = Math.max(Math.min(diffPourcentages, 0.25), -0.25)
         }
-        console.log(dividende, progression);
+
+        if(diffPourcentages>-0.02 && diffPourcentages<0.02){
+            console.log("correct");
+            return;
+        }
         const rateAudio1: number = ((this.touneSuivante!.tempo-this.touneCourante.tempo)*progression+this.touneCourante.tempo)/this.touneCourante.tempo;
         this.audio.setPlaybackRate(rateAudio1)
         this.audio2.setPlaybackRate(rateAudio1+diffPourcentages/rateAudio1);
