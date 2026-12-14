@@ -30,7 +30,7 @@ export class DJAIService {
                 {
                     method: "GET",
                     headers: {
-                        "X-RapidAPI-Key": process.env.RAPIDAPI_KEY!,
+                        "X-RapidAPI-Key": process.env.RAPIDAPI_KEY2!,
                         "X-RapidAPI-Host": "youtube-mp36.p.rapidapi.com"
                     }
                 }
