@@ -159,15 +159,23 @@ export class AudiodjService {
                         'X-RUN': resp.idUser
                     }
                 })
-                .then(response => {
+                .then(async response => {
                       console.log('Status:', response.status);
                       console.log('URL finale:', response.url);
                       console.log('Content-Type:', response.headers.get('content-type'));
-                        if (!response.ok) {
-        const errorText = response.text();
-        console.error('Erreur serveur:', errorText);
-        throw new Error(`HTTP ${response.status}`);
-    }
+                      if (!response.ok) {
+                        const errorText = await response.text();
+
+                        console.error("Erreur téléchargement MP3 :", {
+                            status: response.status,
+                            url: response.url,
+                            contentType: response.headers.get('content-type'),
+                            error: errorText,
+                            link: toune.link
+                        });
+
+                        throw new Error(`HTTP ${response.status}`);
+                    }
                     return response.blob();
                 })
                 .then(blob => {
