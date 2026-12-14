@@ -63,7 +63,7 @@ export abstract class Transitions{
 
     timeUpdate(enPause: boolean): boolean[]{
         if(this.audio.paused() && this.audio2.paused()){return [false, false];}
-        const snapShotCurrentTime: number = this.audio.getCurrentTime(this.touneCourante);
+        const snapShotCurrentTime: number = this.audio.getCurrentTimeIndex(this.touneCourante);
         if(snapShotCurrentTime < this.touneCourante.temps[1] && this.touneCourante.debut){
             if(!this.triggeredDebut){
                 this.triggeredDebut = true;
@@ -102,7 +102,7 @@ export abstract class Transitions{
         if(this.nombreLoops == this.NB_LOOPS){
             return true;
         }
-        let snapShotCurrentTime: number = this.audio.getCurrentTime(this.touneCourante);
+        let snapShotCurrentTime: number = this.audio.getCurrentTimeIndex(this.touneCourante);
         this.audio2.setCurrentTime(this.touneSuivante!.tempsLoopDebut![0]+snapShotCurrentTime-this.touneCourante.tempsLoopFin![1], this.touneSuivante!); // on doit ajuster en fonction du meme decallage que le premier audio.
         this.audio.setCurrentTime(this.touneCourante.tempsLoopFin![0]+snapShotCurrentTime-this.touneCourante.tempsLoopFin![1], this.touneCourante);
         return false;
@@ -133,7 +133,7 @@ export abstract class Transitions{
         }
         if(partirLaudio && this.audio2.paused()){
             this.commencerAudio2();
-            let snapShotCurrentTime: number = this.audio.getCurrentTime(this.touneCourante);
+            let snapShotCurrentTime: number = this.audio.getCurrentTimeIndex(this.touneCourante);
             if(this.loop){
                 this.audio2.setCurrentTime(this.touneSuivante!.tempsLoopDebut![0]+snapShotCurrentTime-this.touneCourante.temps[2], this.touneSuivante!);
                 this.audio.setCurrentTime(this.touneCourante.tempsLoopFin![0]+snapShotCurrentTime-this.touneCourante.temps[2], this.touneCourante, ()=>{
@@ -203,8 +203,10 @@ export abstract class Transitions{
 
     protected modifierTempos(progression: number, tempsiDebutaudio1: number, tempsiDebutaudio2: number){
 
-        const indexAudio1: number = this.audio.getCurrentTime(this.touneCourante)+0.1;
-        const indexAudio2: number = this.audio2.getCurrentTime(this.touneSuivante!);
+        const snapshotCurrentTime: number = this.audio.getCurrentTimeImp();
+        const snapshotCurrentTime2: number = this.audio2.getCurrentTimeImp();
+        const indexAudio1: number = this.audio.convertCurrentTimeToIndex(snapshotCurrentTime, this.touneCourante);
+        const indexAudio2: number = this.audio2.convertCurrentTimeToIndex(snapshotCurrentTime2, this.touneSuivante!);
 
 
         //ici, gere le cas ou les deux audios tombent exactement entre deux beats

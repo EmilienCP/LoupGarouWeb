@@ -71,6 +71,7 @@ export class SortieAudioSoundTouch extends ASortieAudio{
     }
     override stop(): void {
         console.log("stop" , this.titre);
+        this.audio.ontimeupdate = ()=>{};
         this.audio.pause();
     }
 

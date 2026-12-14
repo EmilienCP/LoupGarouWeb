@@ -21,7 +21,7 @@ export abstract class ASortieAudio{
     abstract stop(): void
     abstract paused(): boolean
 
-    getCurrentTime(toune: Toune): number{
+    getCurrentTimeIndex(toune: Toune): number{
         return this.convertCurrentTimeToIndex(this.getCurrentTimeImp(), toune);
     }
 
@@ -43,7 +43,7 @@ export abstract class ASortieAudio{
         return toune.tempsi[Math.floor(indexAPrendre)]+(toune.tempsi[Math.floor(indexAPrendre+1)]-toune.tempsi[Math.floor(indexAPrendre)])*(indexAPrendre-Math.floor(indexAPrendre));
     }
 
-    private convertCurrentTimeToIndex(currentTime: number, toune: Toune): number{
+    convertCurrentTimeToIndex(currentTime: number, toune: Toune): number{
         let i = toune.tempsi.findIndex((value)=>{return value >= currentTime});
         i+=(currentTime-toune.tempsi[i])/(toune.tempsi[i+1]-toune.tempsi[i]);
         return i;

@@ -20,19 +20,12 @@ export class DJAIService {
         if(ajouterDansFichier == false && this.tounes.map((toune)=>{return toune.videoId}).includes(videoId)){
             return {dejaExistant: true};
         }
-        const fetchapi = await fetch(`https://youtube-mp36.p.rapidapi.com/dl?id=${videoId}`,{
-           "method" : "GET",
-           "headers": {
-           "X-RapidAPI-Key" :"69c7797440msh13130e2ff8168efp1a4202jsnc726b844e1c5",
-           //"X-RapidAPI-Key" :process.env.RAPIDAPI_KEY!,
-           "X-RapidAPI-Host": "youtube-mp36.p.rapidapi.com"
-           }
-        })
-
         let fetchresponse: any;
+        let idUser: string;
 
         for (let i = 0; i < 10; i++) {
-            const response = await fetch(
+            idUser = "e994b872595108c415676502bc806107";
+            let response = await fetch(
                 `https://youtube-mp36.p.rapidapi.com/dl?id=${videoId}`,
                 {
                     method: "GET",
@@ -43,14 +36,37 @@ export class DJAIService {
                 }
             );
 
+            
             fetchresponse = await response.json();
-
+            if(fetchresponse.message && fetchresponse.message.includes("You have exceeded the MONTHLY")){
+                idUser = "fd4c0215ff392d54cdb17da7327c3752";
+                response = await fetch(
+                    `https://youtube-mp36.p.rapidapi.com/dl?id=${videoId}`,
+                    {
+                        method: "GET",
+                        headers: {
+                            "X-RapidAPI-Key": process.env.RAPIDAPI_KEY2!,
+                            "X-RapidAPI-Host": "youtube-mp36.p.rapidapi.com"
+                        }
+                    }
+                );
+                fetchresponse = await response.json();
+            }
             if (fetchresponse.status === "ok") {
+                if(ajouterDansFichier){
+                    let index: number =this.tounes.map((toune)=>toune.videoId).indexOf(videoId);
+                    this.tounes[index].link = fetchresponse.link;
+                    this.tounes[index].titre = fetchresponse.title;
+                    this.tounes[index].duration = fetchresponse.duration;
+                    this.ecrireFichier();
+                }
+                fetchresponse = {...fetchresponse, idUser: idUser};
                 break;
             }
 
             if (fetchresponse.status !== "processing") {
                 console.log("Erreur:", fetchresponse);
+                console.log(process.env.RAPIDAPI_KEY2!)
                 return undefined;
             }
 
@@ -61,7 +77,6 @@ export class DJAIService {
             console.log("Conversion toujours en cours après 20 secondes");
             return undefined;
         }
-
         return fetchresponse;
     }
 

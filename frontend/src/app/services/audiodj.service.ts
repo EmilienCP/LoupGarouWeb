@@ -88,7 +88,6 @@ export class AudiodjService {
   }
 
   jouerTheme() {
-    console.log("jouer theme")
     if(!this.enpause[0] && !this.enpause[1]){
       this.audio.play();
     }
@@ -117,7 +116,7 @@ export class AudiodjService {
         fetch(toune.link, {
             method: 'GET',
             headers: {
-                'X-RUN': 'e994b872595108c415676502bc806107'
+                'X-RUN': 'fd4c0215ff392d54cdb17da7327c3752'
             }
         }).then((response: Response)=>{
           if(response.ok){
@@ -125,11 +124,14 @@ export class AudiodjService {
             response.blob().then((blob: Blob)=>{
               const audioUrl = URL.createObjectURL(blob);
               this.preparerTouneAvecPath(indexToune, audio, audioUrl);
+            }, (err)=>{
+            this.allerChercherNouveauLink(toune, indexToune, audio);
             })
           } else {
+            console.log("erreur 404 voulue");
             this.allerChercherNouveauLink(toune, indexToune, audio);
           }
-        }, ()=>{
+        }, (err)=>{
           this.allerChercherNouveauLink(toune, indexToune, audio);
         })
       } else {
@@ -150,14 +152,22 @@ export class AudiodjService {
 
             if (resp.link) {
                 toune.link = resp.link;
-
+                console.log("steak", resp);
                 fetch(toune.link!, {
                     method: 'GET',
                     headers: {
-                        'X-RUN': 'e994b872595108c415676502bc806107'
+                        'X-RUN': resp.idUser
                     }
                 })
                 .then(response => {
+                      console.log('Status:', response.status);
+                      console.log('URL finale:', response.url);
+                      console.log('Content-Type:', response.headers.get('content-type'));
+                        if (!response.ok) {
+        const errorText = response.text();
+        console.error('Erreur serveur:', errorText);
+        throw new Error(`HTTP ${response.status}`);
+    }
                     return response.blob();
                 })
                 .then(blob => {
@@ -165,7 +175,7 @@ export class AudiodjService {
                     this.preparerTouneAvecPath(indexToune, audio, audioUrl);
                 })
                 .catch(err => {
-                    console.log(err);
+                    console.log("erreur de fetch", err);
                     this.mettrePret(indexToune);
                 });
             }
