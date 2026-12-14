@@ -123,8 +123,7 @@ export class AudiodjService {
             this.logs.push("tentative de load fonctionne. Commence a load pour vrai. titre="+toune.titre)
             response.blob().then((blob: Blob)=>{
               const audioUrl = URL.createObjectURL(blob);
-              // this.preparerTouneAvecPath(indexToune, audio, audioUrl);
-            this.allerChercherNouveauLink(toune, indexToune, audio);
+              this.preparerTouneAvecPath(indexToune, audio, audioUrl);
             }, (err)=>{
             this.allerChercherNouveauLink(toune, indexToune, audio);
             })
@@ -151,14 +150,8 @@ export class AudiodjService {
         next: (res: string) => {
             const resp = JSON.parse(res);
 
-            console.log("Réponse complète convertMp3 :", resp);
-            console.log("Lien reçu :", resp.link);
-            console.log("ID utilisateur :", resp.idUser);
-            console.log("Domaine :", new URL(resp.link).hostname);
-
             if (resp.link) {
                 toune.link = resp.link;
-                console.log("steak", resp);
                 fetch(toune.link!, {
                     method: 'GET',
                     headers: {
@@ -166,9 +159,6 @@ export class AudiodjService {
                     }
                 })
                 .then(async response => {
-                      console.log('Status:', response.status);
-                      console.log('URL finale:', response.url);
-                      console.log('Content-Type:', response.headers.get('content-type'));
                       if (!response.ok) {
                         const errorText = await response.text();
 
