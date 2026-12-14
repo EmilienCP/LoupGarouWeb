@@ -38,6 +38,9 @@ export class DJAIService {
 
             
             fetchresponse = await response.json();
+            console.log("Clé 1 configurée :", !!process.env.RAPIDAPI_KEY);
+            console.log("Clé 2 configurée :", !!process.env.RAPIDAPI_KEY2);
+            console.log("Réponse clé 1 :", fetchresponse);
             if(fetchresponse.message && fetchresponse.message.includes("You have exceeded the MONTHLY")){
                 console.log("trop de requetes sur la clé 1, on passe à la clé 2");
                 idUser = "fd4c0215ff392d54cdb17da7327c3752";
@@ -52,6 +55,7 @@ export class DJAIService {
                     }
                 );
                 fetchresponse = await response.json();
+                console.log("Réponse clé 2 :", fetchresponse);
             }
             if (fetchresponse.status === "ok") {
                 if(ajouterDansFichier){
