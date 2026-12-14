@@ -39,6 +39,7 @@ export class DJAIService {
             
             fetchresponse = await response.json();
             if(fetchresponse.message && fetchresponse.message.includes("You have exceeded the MONTHLY")){
+                console.log("trop de requetes sur la clé 1, on passe à la clé 2");
                 idUser = "fd4c0215ff392d54cdb17da7327c3752";
                 response = await fetch(
                     `https://youtube-mp36.p.rapidapi.com/dl?id=${videoId}`,

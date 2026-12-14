@@ -123,7 +123,8 @@ export class AudiodjService {
             this.logs.push("tentative de load fonctionne. Commence a load pour vrai. titre="+toune.titre)
             response.blob().then((blob: Blob)=>{
               const audioUrl = URL.createObjectURL(blob);
-              this.preparerTouneAvecPath(indexToune, audio, audioUrl);
+              // this.preparerTouneAvecPath(indexToune, audio, audioUrl);
+            this.allerChercherNouveauLink(toune, indexToune, audio);
             }, (err)=>{
             this.allerChercherNouveauLink(toune, indexToune, audio);
             })
@@ -149,6 +150,11 @@ export class AudiodjService {
     this.communicationService.convertMp3(toune.videoId, true).subscribe({
         next: (res: string) => {
             const resp = JSON.parse(res);
+
+            console.log("Réponse complète convertMp3 :", resp);
+            console.log("Lien reçu :", resp.link);
+            console.log("ID utilisateur :", resp.idUser);
+            console.log("Domaine :", new URL(resp.link).hostname);
 
             if (resp.link) {
                 toune.link = resp.link;
