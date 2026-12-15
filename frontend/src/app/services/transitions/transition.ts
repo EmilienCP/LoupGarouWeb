@@ -38,23 +38,9 @@ export abstract class Transitions{
                     pitches.push(tounes[i].pitch!);
                     i++;
                 }
-                pitches = pitches.sort();
-                let max: number = 0;
-                let bestPitch: number | undefined = pitches[0];
-                pitches.forEach((pitch: number, index: number)=>{
-                    let nextPitch: number = 0;
-                    if(pitches[index+1] == undefined){
-                        nextPitch = pitches[0];
-                    } else {
-                        nextPitch = pitches[index+1];
-                    }
-                    if((nextPitch-pitch)%12>max){
-                        max=(nextPitch-pitch)%12;
-                        bestPitch = nextPitch;
-                    }
-                })
-                let bestPitch1: number = -((-(bestPitch!-this.touneCourante.pitch!)+12)%12);
-                let bestPitch2: number = -((-(bestPitch!-this.touneSuivante!.pitch!)+12)%12);
+                let pitchAverage: number = Math.floor(pitches.reduce((a, b) => a + b, 0) / pitches.length);
+                let bestPitch1: number = (pitchAverage-this.touneCourante.pitch!);
+                let bestPitch2: number = (pitchAverage-this.touneSuivante!.pitch!);
                 this.audio.setPitch(bestPitch1);
                 this.audio2.setPitch(bestPitch2);
             }
@@ -81,9 +67,7 @@ export abstract class Transitions{
         }
         if(this.loopCommence){
             if(snapShotCurrentTime < this.touneCourante.tempsLoopFin![1]){
-                if(this.ajustementTransition(enPause, snapShotCurrentTime)){
-                    return [true, false];
-                }
+                return this.ajustementTransition(enPause, snapShotCurrentTime);
             } else {
                 if(this.nouvelleLoop()){
                     this.triggerFin();
@@ -136,16 +120,10 @@ export abstract class Transitions{
             let snapShotCurrentTime: number = this.audio.getCurrentTimeIndex(this.touneCourante);
             if(this.loop){
                 this.audio2.setCurrentTime(this.touneSuivante!.tempsLoopDebut![0]+snapShotCurrentTime-this.touneCourante.temps[2], this.touneSuivante!);
-                this.audio.setCurrentTime(this.touneCourante.tempsLoopFin![0]+snapShotCurrentTime-this.touneCourante.temps[2], this.touneCourante, ()=>{
-                    this.audio2.play();
-                });
+                this.audio.setCurrentTime(this.touneCourante.tempsLoopFin![0]+snapShotCurrentTime-this.touneCourante.temps[2], this.touneCourante)
+                this.audio2.play();
                 this.loopCommence = true;
             } else {
-                console.log(this.touneSuivante!.temps[0]+snapShotCurrentTime-this.touneCourante.temps[2],
-                    this.touneSuivante!.temps[0],
-                    snapShotCurrentTime,
-                    this.touneCourante.temps[2]
-                );
                 this.audio2.setCurrentTime(this.touneSuivante!.temps[0]+snapShotCurrentTime-this.touneCourante.temps[2], this.touneSuivante!);
                 this.audio2.play();
             }
@@ -207,11 +185,13 @@ export abstract class Transitions{
         const snapshotCurrentTime2: number = this.audio2.getCurrentTimeImp();
         const indexAudio1: number = this.audio.convertCurrentTimeToIndex(snapshotCurrentTime, this.touneCourante);
         const indexAudio2: number = this.audio2.convertCurrentTimeToIndex(snapshotCurrentTime2, this.touneSuivante!);
-
+        
+        console.log(this.audio.getCurrentTimeIndex(this.touneCourante), this.touneCourante.temps[2], this.audio2.getCurrentTimeIndex(this.touneSuivante!), this.touneSuivante!.temps[0]);
 
         //ici, gere le cas ou les deux audios tombent exactement entre deux beats
         const distanceparcourueAudio1: number = Math.floor(indexAudio1)-tempsiDebutaudio1;
         const distanceparcourueAudio2: number = Math.floor(indexAudio2)-tempsiDebutaudio2;
+        console.log("distanceparcourueAudio1", distanceparcourueAudio1, "distanceparcourueAudio2", distanceparcourueAudio2)
 
         let nextTempsAudio1: number = Math.ceil(indexAudio1);
         let nextTempsAudio2: number = Math.ceil(indexAudio2);
@@ -237,12 +217,11 @@ export abstract class Transitions{
         }
 
         if(diffPourcentages>-0.02 && diffPourcentages<0.02){
-            console.log("correct");
             return;
         }
-        const rateAudio1: number = ((this.touneSuivante!.tempo-this.touneCourante.tempo)*progression+this.touneCourante.tempo)/this.touneCourante.tempo;
-        this.audio.setPlaybackRate(rateAudio1)
-        this.audio2.setPlaybackRate(rateAudio1+diffPourcentages/rateAudio1);
+        //const rateAudio1: number = ((this.touneSuivante!.tempo-this.touneCourante.tempo)*progression+this.touneCourante.tempo)/this.touneCourante.tempo;
+        //this.audio.setPlaybackRate(rateAudio1)
+        //this.audio2.setPlaybackRate(rateAudio1+diffPourcentages/rateAudio1);
     }
 
     protected modifierFiltres(progression: number){

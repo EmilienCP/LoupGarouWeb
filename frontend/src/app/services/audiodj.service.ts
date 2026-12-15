@@ -67,10 +67,6 @@ export class AudiodjService {
       this.tounes.unshift(touneEnPremier);
       this.tounes[0].transition = Transition.FONDU;
       this.tounes[1].transition = Transition.FONDU;
-      this.tounes[2].transition = Transition.FONDU;
-      this.tounes[3].transition = Transition.FONDU;
-      this.tounes[4].transition = Transition.FONDU;
-
       this.tounes[0].debut = true;
     })
     
@@ -292,7 +288,7 @@ export class AudiodjService {
 
   private trouverProchaineToune(touneCourante: Toune|undefined = undefined, choix: Toune[]): Toune{
     let rapprochementMax: number = 0;
-    let touneChoisie: Toune = this.tounes[0];
+    let touneChoisie: Toune | undefined = this.tounes[0];
     choix.forEach((toune: Toune)=>{
       const rapprochement: number = this.calculerRapprochement(touneCourante, toune);
       if(rapprochement > rapprochementMax){
@@ -305,7 +301,6 @@ export class AudiodjService {
 
   private changerTitres(indexToune: number): void{
     this.touneCourante = this.tounes[indexToune];
-    console.log("changer titres "+this.touneCourante.titre);
     if(this.tounes[indexToune+1]){
       this.prochaineToune = this.tounes[indexToune+1];
     } else {

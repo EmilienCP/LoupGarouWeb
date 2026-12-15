@@ -12,6 +12,7 @@ export class MenuComponent implements OnInit, AfterViewInit {
 
   public innerWidth: any;
   public innerHeight: any;
+  public siteOdile: boolean = false;
   proprieteFondEcran = "background-image: url(../../assets/fondEcran.png);"
   constructor(private ngZone: NgZone, private communicationService: CommunicationService) { }
 
@@ -63,6 +64,9 @@ export class MenuComponent implements OnInit, AfterViewInit {
       }
       if(component.couleurFond){
         nouvellePropriete += "background-color:"+component.couleurFond+";"
+      }
+      if(component.siteOdile){
+        this.siteOdile = true;
       }
       if(nouvellePropriete == ""){
         if(this.communicationService.jour){

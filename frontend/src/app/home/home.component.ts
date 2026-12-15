@@ -15,6 +15,7 @@ import { CommunicationService } from '../services/communication.service';
 export class HomeComponent implements OnInit {
 
   partie_commencee: boolean = false;
+  odileSite: boolean = false;
   socket: Socket;
   public innerWidth: any;
   public innerHeight: any;
@@ -36,6 +37,10 @@ export class HomeComponent implements OnInit {
         if(event.url === "/djai"){
           this.partie_commencee = true;
           this.router.navigate(["djai"])
+        } if(event.url === "/odile"){
+          this.partie_commencee = true;
+          this.router.navigate(["odile"])
+          this.odileSite = true;
         } else if(event.url === "/historique"){
           this.partie_commencee = true;
           this.router.navigate(["historique"])

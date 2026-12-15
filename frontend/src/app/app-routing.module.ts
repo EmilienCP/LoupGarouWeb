@@ -19,6 +19,7 @@ import { VoirHistoriqueComponent } from './voir-historique/voir-historique.compo
 import { JeuComponent } from './jeu/jeu.component';
 import { JeuAIComponent } from './jeu-ai/jeu-ai.component';
 import { JoindreJoueurComponent } from './joindre-joueur/joindre-joueur.component';
+import { HomeOdileComponent } from './home-odile/home-odile.component';
 
 const routes: Routes = [
   {path: '', component: BoutonMenuComponent},
@@ -26,6 +27,7 @@ const routes: Routes = [
   {path: 'joindreComponent', component: JoindreComponent},
   {path: 'joindreJoueurComponent', component: JoindreJoueurComponent},
   {path: 'djai', component: DjaiComponent},
+  {path: 'odile', component: HomeOdileComponent},
   {path: '2048', component: JeuAIComponent},
   {path: 'historique', component: VoirHistoriqueComponent},
   {path: 'menuRolesComponent', component: MenuRolesComponent},

@@ -1,0 +1,11 @@
+button {
+    font-family: texteCool !important;
+}
+::ng-deep .menu-odile-personnalise {
+    background-color: red !important;
+}
+
+::ng-deep .menu-odile-personnalise .mat-mdc-menu-item {
+    font-family: 'texteCool' !important;
+}
+

@@ -115,7 +115,6 @@
 
     <p *ngIf = "nouvelleToune">temps clés</p>
     
-    
     <div *ngIf = "nouvelleToune">
         <ng-container *ngFor = "let tempsCle of nouvelleToune!.tempsCles; let i = index">
             <input type="number" style = "width: 50%;" (blur) = "mettreAJourTempsCles($event, i)" [value] = "nouvelleToune!.tempsCles[i]">

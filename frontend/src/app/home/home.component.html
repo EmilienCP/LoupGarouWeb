@@ -6,8 +6,15 @@
     </div>
   </div>
 }
-@if (partie_commencee) {
+@if (partie_commencee && !odileSite) {
   <div  style="height: 100%;width: 100%;">
     <app-menu></app-menu>
   </div>
 }
+
+@if (odileSite) {
+  <div  style="height: 100vh;width: 100vw;">
+    <app-menu></app-menu>
+  </div>
+}
+

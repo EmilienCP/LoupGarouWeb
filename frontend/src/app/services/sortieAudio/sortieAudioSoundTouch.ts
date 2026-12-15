@@ -131,8 +131,9 @@ export class SortieAudioSoundTouch extends ASortieAudio{
             this.audioContext.currentTime,
             0.015
         );
-
-        this.logs.push(`Volume: ${volume} - ${this.titre}`);
+        if(this.audioGain.gain.value !== volume){
+            this.logs.push(`Volume: ${volume} - ${this.titre}`);
+        }
     }
 
     override setFrequencyType(high: boolean): void {
@@ -178,10 +179,12 @@ export class SortieAudioSoundTouch extends ASortieAudio{
     }
 
     override setPitch(value: number): void {
-        this.pitchValue = value;
-        const pitchRatio = Math.pow(2, value / 12);
-        this.soundTouch.pitch.value = pitchRatio;
-        //console.log("pitch", this.soundTouch.pitch);
+        if(this.pitchValue !== value){
+            this.logs.push("pitch "+value+ " titre "+this.titre);
+            this.pitchValue = value;
+            const pitchRatio = Math.pow(2, value / 12);
+            this.soundTouch.pitch.value = pitchRatio;
+        }
     }
 
     override getPitch(): number {

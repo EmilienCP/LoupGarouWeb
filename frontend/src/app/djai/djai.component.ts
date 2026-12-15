@@ -126,6 +126,7 @@ export class DjaiComponent implements OnInit {
     this.communicationService.convertMp3(videoId, true).subscribe({
         next: (res: string) => {
             const resp = JSON.parse(res);
+            console.log(resp);
             if(resp.dejaExistant){
               this.snack.showMessage('Cette vidéo est déjà dans la bd.');
             }
@@ -133,7 +134,7 @@ export class DjaiComponent implements OnInit {
                 fetch(resp.link, {
                     method: 'GET',
                     headers: {
-                        'X-RUN': 'e994b872595108c415676502bc806107'
+                        'X-RUN': resp.idUser
                     }
                 })
                 .then(response => {
@@ -163,7 +164,7 @@ export class DjaiComponent implements OnInit {
                     this.audioNouvelleToune.src = audioUrl;
                 })
                 .catch(err => {
-                    console.log(err);
+                    console.log("Erreur :", err);
                 });
             }
         },
@@ -351,17 +352,38 @@ export class DjaiComponent implements OnInit {
   choisirToune(toune: Toune){
     this.audioNouvelleToune.onerror = ()=>{
       this.audioService.logs.push("va chercher un nouveau link dune musique. titre="+toune.titre)
+            console.log("allo0");
       this.communicationService.convertMp3(toune.videoId, true).subscribe({
         next: (res: string)=>{
           const response = JSON.parse(res);
-          if(response.link){
-            this.nouvelleToune!.link = response.link
-            this.audioNouvelleToune.src = this.nouvelleToune!.link!;
-            this.audioNouvelleToune.load();
+          console.log(response);
+          if (response.link) {
+            console.log("allo1");
+                fetch(response.link, {
+                    method: 'GET',
+                    headers: {
+                        'X-RUN': response.idUser
+                    }
+                })
+                .then(response => {
+            console.log("allo2");
+                    return response.blob();
+                })
+                .then(blob => {
+            console.log("allo3");
+                    const audioUrl = URL.createObjectURL(blob);
+                    this.nouvelleToune!.link = response.link;
+                    this.audioNouvelleToune.src = audioUrl;
+                    this.audioNouvelleToune.load();
+                    console.log("fini de load");
+                })
+                .catch(err => {
+                    console.log("Erreur :", err);
+                });
           }
         },
         error: (err)=>{
-        this.audioService.logs.push(err);
+          console.log("ÉCHEC convertMp3 :", err);
         }
       })
     }
