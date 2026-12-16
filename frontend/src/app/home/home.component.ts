@@ -37,7 +37,7 @@ export class HomeComponent implements OnInit {
         if(event.url === "/djai"){
           this.partie_commencee = true;
           this.router.navigate(["djai"])
-        } if(event.url === "/odile"){
+        } else if(event.url === "/odile"){
           this.partie_commencee = true;
           this.router.navigate(["odile"])
           this.odileSite = true;
